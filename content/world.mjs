@@ -351,7 +351,7 @@ export const world = [
 export const characters = [
   {
     slug: 'kite', title: 'Kite', category: 'characters', era: 'Original series', type: 'Playable character',
-    portrait: 'Kite in a red cap and rust-colored tunic, holding two short blades',
+    portrait: 'Kite in a red cap, holding two three-pronged blades',
     aliases: ['Kaito', 'Twin Blade', 'IMOQ protagonist'],
     summary: 'The protagonist of the original four .hack games and a new player in The World at the start of Infection.',
     facts: [['Debut in the main games', 'Infection'], ['Class', 'Twin Blade']],
@@ -518,7 +518,7 @@ export const characters = [
   },
   {
     slug: 'ovan', title: 'Ovan', category: 'characters', era: 'G.U. era', type: 'Guild leader',
-    portrait: 'Ovan in tinted glasses and a navy coat, with a large casing over his left arm',
+    portrait: 'Ovan looking back over his left shoulder, with a sealed casing over his left arm',
     aliases: ['Ovan Roots', 'Twilight Brigade leader'],
     summary: 'The leader of the Twilight Brigade and one of the first players Haseo meets in The World R:2.',
     facts: [['Affiliation', 'Twilight Brigade'], ['Featured in', 'Roots and G.U.']],
