@@ -2,7 +2,7 @@
 
 An independent fan wiki for the .hack games, anime, characters, and setting. The site includes article search, a series timeline, franchise news, and spoiler-safe guides.
 
-**[Read the wiki on GitHub Pages](https://iceberg-deep.github.io/dot-hack-wiki/)**
+**[Read on Cloudflare Pages](https://dot-hack-wiki.pages.dev/)** · **[Read on GitHub Pages](https://iceberg-deep.github.io/dot-hack-wiki/)**
 
 ## Run it locally
 
@@ -27,9 +27,9 @@ Use **Edit on GitHub** on an article to propose a correction. Open an issue for 
 
 GitHub Pages uses **GitHub Actions** as the publishing source. The included workflow builds and publishes every push to `main` after Pages is enabled in the repository settings.
 
-Cloudflare Pages can build the same repository using **Workers & Pages → Create → Pages → Import an existing Git repository**. Use the `main` production branch, framework preset **None**, build command `npm run check`, and output directory `dist`. Leave the root directory at the repository root. Use Node.js 22 or later for the build. Cloudflare then rebuilds the site from pushes to `main`.
+Cloudflare Pages uses a **Direct Upload** project named `dot-hack-wiki`. To publish an update, check out `main` and run `npm run check` with `SITE_BASE` unset. In the project's Cloudflare dashboard, create a production deployment from the contents of `dist`. Select the folder or supply a ZIP with `index.html` at its root.
 
-[GitHub Pages workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) · [Cloudflare Pages Git integration guide](https://developers.cloudflare.com/pages/get-started/git-integration/)
+[GitHub Pages workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) · [Cloudflare Pages Direct Upload guide](https://developers.cloudflare.com/pages/get-started/direct-upload/)
 
 ## Artwork and credits
 
