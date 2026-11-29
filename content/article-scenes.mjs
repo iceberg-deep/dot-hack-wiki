@@ -50,7 +50,7 @@ export const sceneDescriptions = {
   "mobile-suit-gundam": "A white mobile suit carrier with twin launch bays in a colony dock",
   "gundam-universal-century": "A cylindrical space colony orbiting above Earth",
   "gundam-one-year-war": "Two fleets over Earth with olive Zeon and red-and-white Federation mobile suits",
-  "gundam-rx-78-2": "An ivory and blue mobile suit in a maintenance gantry with both hands visible",
+  "gundam-rx-78-2": "Close rear view of the RX-78-2 in a maintenance dock, with its hands visible beneath the catwalks",
   "gundam-wing": "Five distant atmospheric trails descending toward Earth",
   "gundam-witch-from-mercury": "A white and cobalt mobile suit facing a broad magenta suit on a school training field",
   "gundam-breaker-4": "A custom model kit on a workbench with spare limbs and armor parts",
