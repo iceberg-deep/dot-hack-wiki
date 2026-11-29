@@ -12,7 +12,7 @@ export const categories = [
 ];
 
 export const articles = [...games, ...characters, ...world, ...media, ...guides];
-export const featured = ['last-recode', 'sign', 'the-world'];
+export const featured = ['world-origins', 'last-recode', 'sign'];
 
 export const releaseTimeline = [
   ['2002', 'The original .hack project launches', 'SIGN begins airing and Infection launches in Japan with the first Liminality episode.', ['original-games', 'sign', 'liminality'], 'history'],
@@ -26,7 +26,8 @@ export const releaseTimeline = [
 ];
 
 export const storyTimeline = [
-  ['2007', 'The World in SIGN', 'The anime’s opening description dates Tsukasa’s story to 2007.', ['sign', 'tsukasa'], 'sign'],
+  ['Before SIGN', 'Fragment lays the groundwork', 'Harald Hoerwick draws on the Epitaph of Twilight for the network game that precedes The World.', ['world-origins', 'epitaph-of-twilight'], 'fragmentOrigins'],
+  ['2007', 'The World in SIGN', 'The anime’s opening description dates Tsukasa’s story to 2007.', ['sign', 'tsukasa', 'world-origins'], 'sign'],
   ['2010', 'Kite’s story in the original games', 'Bandai Namco dates the original PlayStation 2 storyline to 2010.', ['original-games', 'liminality'], 'series'],
   ['2017', 'The World R:2 in G.U.', 'The return to a rebuilt version of The World is set seven years after the first games.', ['roots', 'the-world-r2', 'last-recode'], 'lastRecode'],
 ];

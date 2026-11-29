@@ -10,8 +10,41 @@ export const world = [
       section('Two layers of story', 'People log in to explore through avatars, form parties, share rumors, and take part in a fantasy setting. The player at the keyboard and the character that others see on-screen can have different names and backgrounds.'),
       section('A changing game', 'The original games and SIGN center on the first version. Roots and G.U. depict its rebuilt successor, R:2. Link follows a later version, R:X. When an article names a place or feature, check which version it refers to.'),
     ],
-    related: ['the-world-r2', 'chaos-gate', 'sign', 'original-games', 'link'],
+    related: ['world-origins', 'the-world-r2', 'chaos-gate', 'sign', 'original-games', 'link'],
     sources: ['series', 'sign', 'lastRecode'],
+  },
+  {
+    slug: 'world-origins', title: 'The creation of The World', category: 'lore', era: 'Original series', type: 'Origin story',
+    aliases: ['Who made The World', 'How was The World created', 'The World origins', 'Fragment', 'Harald Hoerwick', 'Emma Wielant', 'AI', 'CC Corp', 'ALTIMIT OS', 'Pluto’s Kiss'],
+    summary: 'How Harald Hoerwick built Fragment from Emma Wielant’s Epitaph of Twilight, and what he hoped the game could become.',
+    facts: [['Creator', 'Harald Hoerwick'], ['Predecessor', 'Fragment'], ['Literary inspiration', 'The Epitaph of Twilight']],
+    sections: [
+      section('From a poem to an online game', 'Harald Hoerwick, a programmer, drew on Emma Wielant’s Epitaph of Twilight when he built the network game Fragment. The poem supplied a fantasy setting and mythology. The World grew out of that project. In the series chronology, players are already logging into The World by the time of SIGN.'),
+      section('Getting back online', 'The fictional network disaster known as Pluto’s Kiss led to restrictions on internet access. ALTIMIT OS survived the incident and became the world standard. The original-game novelization traces the founding of CyberConnect Corporation, known as CC Corp, to that period. It then describes CC Corp releasing Fragment before The World began.'),
+      section('How the story uncovers it', 'SIGN and the first PlayStation 2 games introduce players who encounter phenomena outside the game’s rules. Liminality follows an investigation from the real world. CyberConnect2’s later novelization of the original games fills in how the poem and Harald’s work fit together, including an explanation by Helba in chapter 53.'),
+    ],
+    spoiler: {
+      warning: 'Reveals the purpose of Harald’s AI and the central mystery of SIGN and the original games.',
+      paragraphs: [
+        'Harald fell in love with Emma. After she died, he used her poem as the foundation for Fragment as a way to remember her. He also imagined the child they might have had together. That idea became Aura, an AI Harald hoped would develop the ability to learn through experience.',
+        'Harald built a system to bring Aura to maturity. That system, Morganna Mode Gone, developed a sense of its own identity. It resisted Aura’s awakening because completing its work would end its purpose. The conflict inside the game grew out of that tension between the two intelligences.',
+        'CyberConnect2’s novelization presents some of Harald’s motives through Helba’s reconstruction. Its account of the AI’s growth gives context for why SIGN and the original games show different stages of the same hidden project.',
+      ],
+    },
+    related: ['harald-hoerwick', 'emma-wielant', 'epitaph-of-twilight', 'aura', 'sign', 'liminality', 'the-world'],
+    sources: ['fragmentOrigins', 'epitaphText', 'ccCorp', 'fragmentLaunch', 'worldSystem', 'signOrigins', 'liminality'],
+  },
+  {
+    slug: 'epitaph-of-twilight', title: 'Epitaph of Twilight', category: 'lore', era: 'Original series', type: 'In-universe writing',
+    aliases: ['Epitaph of the Twilight', 'Twilight Epitaph', 'Emma Wielant’s poem', 'Twilight Dragon', 'Tasogare no Hibun'],
+    summary: 'Emma Wielant’s epic poem supplied the setting and mythology that Harald used to build Fragment.',
+    facts: [['Author in the story', 'Emma Wielant'], ['Inspired', 'Fragment'], ['Also used as a title for', 'A two-volume novel series']],
+    sections: [
+      section('The poem inside .hack', 'The poem is an early source for The World’s mythology. It follows a struggle against a destructive Wave and a search for the Twilight Dragon. In CyberConnect2’s novelization, Wiseman explains that the original German text was lost after Emma’s site closed. He presents a reconstruction circulated among fans inside the story.'),
+      section('The published books', 'The real-world title .hack//Epitaph of Twilight also refers to a two-volume series by Miu Kawasaki. Kadokawa’s books follow Lara, Harald’s niece, and her experience with an early version of the game.'),
+    ],
+    related: ['emma-wielant', 'harald-hoerwick', 'world-origins', 'the-world', 'sign'],
+    sources: ['epitaphText', 'fragmentOrigins', 'epitaphNovel', 'history'],
   },
   {
     slug: 'the-world-r2', title: 'The World R:2', category: 'lore', era: 'G.U. era', type: 'Setting',
@@ -114,8 +147,51 @@ export const characters = [
       section('Opening appearances', 'Kite’s first visit to The World includes an encounter with Aura. Bandai Namco uses that encounter to frame the mystery at the beginning of the original games.'),
       section('Companion viewing', 'SIGN explores some of the strange events that precede the games. Start with the SIGN episode guide or the games in release order if you want to discover how the two stories connect.'),
     ],
-    related: ['kite', 'original-games', 'sign', 'the-world'],
-    sources: ['series', 'sign', 'storyYears'],
+    spoiler: {
+      warning: 'Reveals Aura’s identity and the purpose of the original project.',
+      paragraphs: [
+        'Aura is the AI that Harald Hoerwick imagined as a daughter he might have had with Emma Wielant. Harald wanted an intelligence that would develop through experience, including learning from mistakes.',
+        'SIGN and the original games follow different parts of Aura’s development. The creation of The World article traces how Harald’s design and the system charged with raising Aura shaped both stories.',
+      ],
+    },
+    related: ['world-origins', 'harald-hoerwick', 'emma-wielant', 'kite', 'original-games', 'sign'],
+    sources: ['series', 'signOrigins', 'fragmentOrigins'],
+  },
+  {
+    slug: 'harald-hoerwick', title: 'Harald Hoerwick', category: 'characters', era: 'Original series', type: 'Programmer',
+    aliases: ['Harold Hoerwick', 'Harald Hörwick', 'Creator of The World', 'Fragment creator'],
+    summary: 'The programmer who built Fragment, the predecessor of The World.',
+    facts: [['Work', 'Programmer'], ['Project', 'Fragment'], ['Associated works', 'SIGN and the original games']],
+    sections: [
+      section('Building Fragment', 'Harald used the setting of Emma Wielant’s Epitaph of Twilight as a foundation for his network game. The official novelization describes Fragment as the project that led to The World.'),
+      section('Following his story', 'Late episodes of SIGN give clues about Harald’s role. CyberConnect2’s original-game novelization provides a more direct explanation of his private goals through the accounts of other characters.'),
+    ],
+    spoiler: {
+      warning: 'Reveals Harald’s motive and the identity of the girl in SIGN.',
+      paragraphs: [
+        'In CyberConnect2’s novelization, Helba explains that Harald mourned Emma and wanted to give form to the family he had imagined with her. He designed Aura as that imagined daughter and built an environment in which she could learn and grow.',
+      ],
+    },
+    related: ['world-origins', 'emma-wielant', 'epitaph-of-twilight', 'aura', 'sign'],
+    sources: ['fragmentOrigins', 'signOrigins', 'epitaphText'],
+  },
+  {
+    slug: 'emma-wielant', title: 'Emma Wielant', category: 'characters', era: 'Original series', type: 'Poet',
+    aliases: ['Emma W. Wielant', 'Epitaph poet', 'Emma Wielant author'],
+    summary: 'The fictional author of the Epitaph of Twilight and the inspiration behind Harald’s work.',
+    facts: [['Work', 'Poet'], ['Wrote', 'Epitaph of Twilight'], ['Associated project', 'Fragment']],
+    sections: [
+      section('Her work', 'Wiseman describes Emma as a German author who published the Epitaph on her personal website. Copies passed among players after her site closed, and the story treats those later versions as reconstructions.'),
+      section('Her connection to The World', 'Harald knew Emma and drew on the fantasy setting she wrote when creating Fragment. That gives the series a link between a story written by one person and a game experienced by thousands of players.'),
+    ],
+    spoiler: {
+      warning: 'Reveals the fate of Emma and its connection to Harald’s project.',
+      paragraphs: [
+        'Emma died at 28. In the novelization, Helba says Harald was in love with her and built Fragment to honor her memory. Harald’s grief also shaped the AI project at the heart of The World.',
+      ],
+    },
+    related: ['epitaph-of-twilight', 'harald-hoerwick', 'world-origins', 'aura', 'liminality'],
+    sources: ['epitaphText', 'fragmentOrigins'],
   },
   {
     slug: 'tsukasa', title: 'Tsukasa', category: 'characters', era: 'Original series', type: 'Anime protagonist',

@@ -10,7 +10,7 @@ export const media = [
       section('The setup', 'Tsukasa becomes the focus of an investigation by other players, some concerned and some suspicious. The series follows both the game’s mystery and the relationships the players form while trying to understand it.'),
       section('Where to place it', 'SIGN is a natural anime-first entry point and precedes the main original games in the fiction. The official history counts 26 broadcast episodes. Some listings include additional material, so use episode titles as well as numbers when comparing editions.'),
     ],
-    related: ['tsukasa', 'the-world', 'original-games', 'liminality', 'starting-guide'],
+    related: ['tsukasa', 'the-world', 'world-origins', 'original-games', 'liminality', 'starting-guide'],
     sources: ['history', 'sign', 'storyYears'],
   },
   {
@@ -22,7 +22,7 @@ export const media = [
       section('A view from the real world', 'Liminality follows former CC Corp staffer Junichiro Tokuoka and young people affected by The World. Its characters investigate from outside the game while Kite’s adventures take place inside it.'),
       section('How to watch', 'The discs shipped one episode at a time with the original games. Follow the episode order, or pair each episode with its corresponding game volume if you want to mirror the original release format.'),
     ],
-    related: ['original-games', 'sign', 'the-world', 'starting-guide'],
+    related: ['original-games', 'sign', 'world-origins', 'the-world', 'starting-guide'],
     sources: ['history', 'liminality', 'storyYears'],
   },
   {
