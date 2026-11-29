@@ -64,7 +64,7 @@ function resultCard(article, base) {
 
   const type = document.createElement('div');
   type.className = 'article-card-type';
-  type.textContent = `${article.type} · ${article.era}`;
+  type.textContent = `${article.franchiseName} · ${article.type}`;
   const title = document.createElement('h3');
   title.textContent = article.title;
   const description = document.createElement('p');
@@ -79,9 +79,12 @@ async function initializeSearch(results) {
   const list = results.querySelector('[data-search-list]');
   const browse = results.querySelector('[data-search-browse]');
   const controls = document.querySelector('[data-search-controls]');
+  const franchise = controls.querySelector('[data-search-franchise]');
   const category = controls.querySelector('[data-search-category]');
   const parameters = new URLSearchParams(location.search);
   searchInput.value = parameters.get('q') ?? '';
+  franchise.value = parameters.get('franchise') ?? '';
+  if (!franchise.value) franchise.selectedIndex = 0;
   category.value = parameters.get('category') ?? '';
   if (!category.value) category.selectedIndex = 0;
 
@@ -93,7 +96,7 @@ async function initializeSearch(results) {
     articles = (await response.json()).map(article => {
       const titleKey = normalize(article.title);
       const aliasKeys = (article.aliases ?? []).map(normalize);
-      const searchable = [titleKey, ...aliasKeys, normalize(`${article.summary} ${article.type} ${article.era}`)].join(' ');
+      const searchable = [titleKey, ...aliasKeys, normalize(`${article.summary} ${article.type} ${article.era} ${article.franchiseName}`)].join(' ');
       return { ...article, titleKey, aliasKeys, searchable };
     });
   } catch {
@@ -106,6 +109,7 @@ async function initializeSearch(results) {
     const query = normalize(searchInput.value);
     const words = query.split(' ');
     const matches = articles
+      .filter(article => !franchise.value || article.franchise === franchise.value)
       .filter(article => !category.value || article.category === category.value)
       .map(article => ({ article, score: relevance(article, query, words) }))
       .filter(({ score }) => score > 0)
@@ -122,6 +126,8 @@ async function initializeSearch(results) {
       const cleaned = searchInput.value.trim();
       if (cleaned) address.searchParams.set('q', cleaned);
       else address.searchParams.delete('q');
+      if (franchise.value) address.searchParams.set('franchise', franchise.value);
+      else address.searchParams.delete('franchise');
       if (category.value) address.searchParams.set('category', category.value);
       else address.searchParams.delete('category');
       history.replaceState(null, '', address);
@@ -131,6 +137,7 @@ async function initializeSearch(results) {
   render();
   controls.hidden = false;
   searchInput.addEventListener('input', () => render(true));
+  franchise.addEventListener('change', () => render(true));
   category.addEventListener('change', () => render(true));
   searchInput.form.addEventListener('submit', event => {
     event.preventDefault();

@@ -2,6 +2,7 @@ import { games } from './games.mjs';
 import { world, characters } from './world.mjs';
 import { guides } from './guides.mjs';
 import { media } from './media.mjs';
+import { franchiseArticles } from './franchise-articles.mjs';
 
 export const categories = [
   { slug: 'games', title: 'Games', icon: 'games', description: 'The original games, the G.U. volumes, and newer entries.' },
@@ -11,8 +12,9 @@ export const categories = [
   { slug: 'guides', title: 'Guides', icon: 'guides', description: 'Play orders, battle tips, and completion checklists.' },
 ];
 
-export const articles = [...games, ...characters, ...world, ...media, ...guides];
-export const featured = ['world-origins', 'last-recode', 'sign'];
+const hackArticles = [...games, ...characters, ...world, ...media, ...guides]
+  .map(article => ({ ...article, franchise: 'dot-hack' }));
+export const articles = [...hackArticles, ...franchiseArticles];
 
 export const releaseTimeline = [
   ['2002', 'The original .hack project launches', 'SIGN begins airing and Infection launches in Japan with the first Liminality episode.', ['original-games', 'sign', 'liminality'], 'history'],
@@ -34,6 +36,9 @@ export const storyTimeline = [
 
 export const news = [
   { date: '2026-02-16', title: 'CyberConnect2 announces .hack//Z.E.R.O.', text: 'A new original RPG was revealed for the developer’s 30th anniversary.', article: 'zero', source: 'zero' },
+  { date: '2024-10-11', title: 'Dragon Ball: Sparking! Zero launches', text: 'The arena fighter continues the Budokai Tenkaichi line.', article: 'dragon-ball-sparking-zero', source: 'sparkingLaunch' },
+  { date: '2024-08-29', title: 'Gundam Breaker 4 releases', text: 'Bandai Namco launches the latest Gunpla action game.', article: 'gundam-breaker-4', source: 'gundamBreakerLaunch' },
+  { date: '2023-09-26', title: 'Phantom Liberty releases', text: 'Cyberpunk 2077 adds a spy story set in Dogtown.', article: 'cyberpunk-phantom-liberty', source: 'cyberLiberty' },
   { date: '2022-03-11', title: 'Last Recode launches on Switch', text: 'The remastered collection reached Nintendo Switch in the series’ 20th anniversary year.', article: 'last-recode', source: 'lastRecode' },
   { date: '2017-11-03', title: 'Last Recode launches on PC and PS4', text: 'The release brought together the original G.U. trilogy and a new fourth chapter.', article: 'last-recode', source: 'launch' },
 ];

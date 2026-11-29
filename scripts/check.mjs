@@ -47,7 +47,7 @@ for (const page of pages) {
 const index = JSON.parse(await readFile(new URL('assets/search-index.json', dist), 'utf8'));
 if (index.length !== articles.length) failures.push('Search index is missing articles');
 for (const record of index) {
-  const allowedFields = ['slug', 'title', 'category', 'era', 'type', 'summary', 'aliases'];
+  const allowedFields = ['slug', 'title', 'category', 'era', 'type', 'summary', 'aliases', 'franchise', 'franchiseName'];
   if (Object.keys(record).some(key => !allowedFields.includes(key))) failures.push(`Unsafe search fields on ${record.slug}`);
 }
 const css = await readFile(new URL('assets/style.css', dist), 'utf8');

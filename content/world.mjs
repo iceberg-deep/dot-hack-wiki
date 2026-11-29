@@ -2,6 +2,18 @@ import { section } from './sources.mjs';
 
 export const world = [
   {
+    slug: 'project-dot-hack', title: 'Project .hack', category: 'lore', era: 'Original series', type: 'Franchise overview',
+    aliases: ['Project .hack', 'Project Dot Hack', 'first season', 'original continuity'],
+    summary: 'The original multimedia project introduced The World across an anime, four PlayStation 2 games, and companion works.',
+    facts: [['First releases', '2002'], ['Original games', 'Infection, Mutation, Outbreak, and Quarantine'], ['Core setting', 'The World']],
+    sections: [
+      section('The launch', 'The first phase began with the SIGN anime and Infection on PlayStation 2. The numbered games continue the story from Kite’s point of view. Liminality originally shipped with the games and follows the real-world investigation.'),
+      section('Where the pieces connect', 'SIGN shows an earlier group of players in The World. The games and companion material give other perspectives on the mysteries the anime introduces, including the history of the game itself. The origins article links the programmer, the poem, and the related sources.'),
+    ],
+    related: ['world-origins', 'original-games', 'sign', 'liminality', 'ai-buster', 'starting-guide'],
+    sources: ['history', 'series', 'projectCommunity'],
+  },
+  {
     slug: 'the-world', title: 'The World', category: 'lore', era: 'Across the series', type: 'Setting',
     aliases: ['fictional MMORPG', 'MMO', 'Project .hack', 'The World R:1'],
     summary: 'The fictional online role-playing game at the center of the .hack franchise.',

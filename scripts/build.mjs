@@ -1,7 +1,8 @@
 import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { articles, categories, featured, news, releaseTimeline, storyTimeline } from '../content/index.mjs';
+import { articles, categories, news, releaseTimeline, storyTimeline } from '../content/index.mjs';
+import { franchises } from '../content/franchises.mjs';
 import { sources } from '../content/sources.mjs';
 
 const projectDir = fileURLToPath(new URL('../', import.meta.url));
@@ -10,6 +11,7 @@ const repository = 'https://github.com/iceberg-deep/dot-hack-wiki';
 const siteBase = (process.env.SITE_BASE ?? '').replace(/\/$/, '');
 const bySlug = new Map(articles.map(article => [article.slug, article]));
 const byCategory = new Map(categories.map(category => [category.slug, category]));
+const byFranchise = new Map(franchises.map(franchise => [franchise.slug, franchise]));
 const dateFormat = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC' });
 
 const escape = (value = '') => String(value).replace(/[&<>"']/g, char => ({
@@ -18,7 +20,14 @@ const escape = (value = '') => String(value).replace(/[&<>"']/g, char => ({
 const paragraphs = values => values.map(value => `<p>${escape(value)}</p>`).join('');
 const pathTo = slug => `article/${slug}/`;
 const categoryPath = slug => `browse/${slug}/`;
+const seriesPath = slug => `series/${slug}/`;
 const icon = name => `<span class="icon icon--${name}" aria-hidden="true"></span>`;
+
+function searchPath(franchise, category) {
+  const search = new URLSearchParams({ franchise });
+  if (category) search.set('category', category);
+  return `search/?${search}`;
+}
 
 function articleLink(slug, url, label = bySlug.get(slug)?.title) {
   return `<a href="${url(pathTo(slug))}">${escape(label)}</a>`;
@@ -27,7 +36,7 @@ function articleLink(slug, url, label = bySlug.get(slug)?.title) {
 function layout({ title, description, content, depth = 0, active = '', absolute = false }) {
   const prefix = absolute ? `${siteBase}/` : '../'.repeat(depth) || './';
   const url = (route = '') => prefix + route;
-  const navigation = [['', 'Home'], ['browse/', 'Browse'], ['timeline/', 'Timeline'], ['news/', 'News']];
+  const navigation = [['', 'Home'], ['browse/', 'Browse'], ['timeline/', 'Timelines'], ['news/', 'News']];
   const nav = navigation.map(([href, label]) => {
     const current = href === active ? ' aria-current="page"' : '';
     return `<a href="${url(href)}"${current}>${label}</a>`;
@@ -39,7 +48,7 @@ function layout({ title, description, content, depth = 0, active = '', absolute 
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0a1110">
-  <title>${escape(title ? title + ' | .hack Archive' : '.hack Archive') }</title>
+  <title>${escape(title ? title + ' | Series Archive' : 'Series Archive')}</title>
   <meta name="description" content="${escape(description)}">
   <link rel="icon" href="${url('assets/favicon.png')}" type="image/png">
   <link rel="stylesheet" href="${url('assets/style.css')}">
@@ -49,7 +58,7 @@ function layout({ title, description, content, depth = 0, active = '', absolute 
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
-      <a href="${url()}" class="brand" aria-label=".hack Archive home"><span class="brand-mark" aria-hidden="true">//</span><span>.hack <strong>Archive</strong></span></a>
+      <a href="${url()}" class="brand" aria-label="Series Archive home"><span class="brand-mark" aria-hidden="true">//</span><span>Series <strong>Archive</strong></span></a>
       <nav aria-label="Main navigation">${nav}</nav>
       <div class="header-tools">
         <a class="header-search" href="${url('search/')}" aria-label="Search the archive"${active === 'search/' ? ' aria-current="page"' : ''}>${icon('search')}</a>
@@ -60,12 +69,15 @@ function layout({ title, description, content, depth = 0, active = '', absolute 
   <main id="main" class="shell main-content">${content(url)}</main>
   <footer class="site-footer">
     <div class="shell footer-inner">
-      <div class="footer-brand"><a href="${url()}">.hack Archive</a><p>An independent fan wiki for the .hack series.</p></div>
-      <nav aria-label="Footer navigation">
-        <a href="${url('browse/')}">All articles</a>
-        <a href="${url('about/')}">Contribute</a>
-        <a href="${repository}">GitHub</a>
-      </nav>
+      <div class="footer-brand"><a href="${url()}">Series Archive</a><p>Independent fan wikis for anime and games.</p></div>
+      <div class="footer-links">
+        <nav aria-label="Franchises">${franchises.map(franchise => `<a href="${url(seriesPath(franchise.slug))}">${escape(franchise.title)}</a>`).join('')}</nav>
+        <nav aria-label="Footer navigation">
+          <a href="${url('browse/')}">All articles</a>
+          <a href="${url('about/')}">Contribute</a>
+          <a href="${repository}">GitHub</a>
+        </nav>
+      </div>
     </div>
   </footer>
 </body>
@@ -74,7 +86,7 @@ function layout({ title, description, content, depth = 0, active = '', absolute 
 
 function breadcrumb(items) {
   return `<nav class="breadcrumbs" aria-label="Breadcrumb"><ol>${items.map(([title, href]) => (
-    `<li>${href ? `<a href="${href}">${escape(title)}</a>` : `<span aria-current="page">${escape(title)}</span>`}</li>`
+    `<li>${href ? `<a href="${escape(href)}">${escape(title)}</a>` : `<span aria-current="page">${escape(title)}</span>`}</li>`
   )).join('')}</ol></nav>`;
 }
 
@@ -85,7 +97,7 @@ function sourceLink(key) {
 
 function articleCard(article, url) {
   return `<li><a class="article-card" href="${url(pathTo(article.slug))}">
-    <div class="article-card-type">${escape(article.type)} <span>·</span> ${escape(article.era)}</div>
+    <div class="article-card-type">${escape(byFranchise.get(article.franchise).title)} <span>·</span> ${escape(article.type)}</div>
     <h3>${escape(article.title)}</h3><p>${escape(article.summary)}</p>
   </a></li>`;
 }
@@ -100,8 +112,9 @@ function newsItem(item, url, compact = false) {
   </li>`;
 }
 
-function searchForm(url, page = false) {
+function searchForm(url, page = false, franchise = '') {
   return `<form class="search-form${page ? ' search-form--page' : ''}" action="${url('search/')}" method="get">
+    ${franchise ? `<input name="franchise" type="hidden" value="${escape(franchise)}">` : ''}
     <div class="search-field">${icon('search')}
       <label class="visually-hidden" for="archive-search">Search articles</label>
       <input id="archive-search" data-search-input name="q" type="search" placeholder="Search titles, characters, and lore" autocomplete="off">
@@ -112,41 +125,109 @@ function searchForm(url, page = false) {
 }
 
 function home(url) {
+  const seriesCards = franchises.map(franchise => {
+    const count = articles.filter(article => article.franchise === franchise.slug).length;
+    return `<li><a href="${url(seriesPath(franchise.slug))}" class="series-card series--${franchise.slug}">
+      <span class="series-card-mark" aria-hidden="true"></span>
+      <span class="series-card-kicker">${escape(franchise.kicker)}</span>
+      <h3>${escape(franchise.title)}</h3><p>${escape(franchise.description)}</p>
+      <span class="category-count">${count} articles</span>
+    </a></li>`;
+  }).join('');
+  return `<section class="hero hero--network" aria-labelledby="hero-title">
+    <div class="hero-inner">
+      <h1 id="hero-title">Anime &amp; game<br><span>archive.</span></h1>
+      <p class="hero-description">Search games, anime, manga, and lore across four franchises. <span>Story spoilers are hidden by default.</span></p>
+      ${searchForm(url)}
+    </div>
+  </section>
+  <section class="home-section" id="franchises" aria-labelledby="franchises-title">
+    <div class="section-heading"><h2 id="franchises-title">Franchises</h2><a href="${url('browse/')}">Browse all ${articles.length} articles</a></div>
+    <ul class="franchise-grid list-none">${seriesCards}</ul>
+  </section>
+  <div class="home-columns">
+    <section class="home-section" aria-labelledby="featured-title">
+      <div class="section-heading"><h2 id="featured-title">Start exploring</h2></div>
+      <ul class="article-grid article-grid--network list-none">${franchises.map(({ featured }) => articleCard(bySlug.get(featured[0]), url)).join('')}</ul>
+    </section>
+    <section class="home-section" aria-labelledby="news-title">
+      <div class="section-heading"><h2 id="news-title">Franchise news</h2><a href="${url('news/')}">News archive</a></div>
+      <ul class="news-panel list-none">${news.slice(0, 3).map(item => newsItem(item, url, true)).join('')}</ul>
+    </section>
+  </div>`;
+}
+
+function seriesNav(url, selected) {
+  return `<nav class="category-nav series-nav" aria-label="Switch franchises">${franchises.map(({ slug, title }) => (
+    `<a class="chip" ${slug === selected ? 'aria-current="page"' : ''} href="${url(seriesPath(slug))}">${escape(title)}</a>`
+  )).join('')}</nav>`;
+}
+
+function hackHome(url) {
+  const franchise = byFranchise.get('dot-hack');
+  const hackArticles = articles.filter(article => article.franchise === franchise.slug);
   const categoryCards = categories.map(category => {
-    const count = articles.filter(article => article.category === category.slug).length;
-    return `<li><a class="category-card category--${category.slug}" href="${url(categoryPath(category.slug))}">
+    const count = hackArticles.filter(article => article.category === category.slug).length;
+    return `<li><a class="category-card category--${category.slug}" href="${escape(url(searchPath(franchise.slug, category.slug)))}">
       <span class="category-icon">${icon(category.icon)}</span>
       <h3>${escape(category.title)}</h3>
       <p>${escape(category.description)}</p>
       <span class="category-count">${count} articles</span>
     </a></li>`;
   }).join('');
-  return `<section class="hero" aria-labelledby="hero-title">
+  return `${breadcrumb([['Home', url()], ['.hack', '']])}
+  ${seriesNav(url, franchise.slug)}
+  <section class="hero" aria-labelledby="hero-title">
     <div class="hero-inner">
       <p class="eyebrow hero-kicker">The .hack fan wiki</p>
       <h1 id="hero-title">Log in to<br><span>The World.</span></h1>
       <p class="hero-description">Explore the games, characters, and stories of .hack. <span>Story spoilers are hidden by default.</span></p>
-      ${searchForm(url)}
+      ${searchForm(url, false, franchise.slug)}
       <a class="hero-start" href="${url(pathTo('starting-guide'))}">New to .hack? Start here</a>
     </div>
   </section>
   <section class="home-section home-categories" aria-labelledby="category-title">
     <div class="section-heading">
       <h2 id="category-title">Explore the archive</h2>
-      <a href="${url('browse/')}">Browse all ${articles.length} articles</a>
+      <a href="${url(searchPath(franchise.slug))}">Browse all ${hackArticles.length} .hack articles</a>
     </div>
     <ul class="category-grid list-none">${categoryCards}</ul>
   </section>
   <div class="home-columns">
     <section class="home-section" aria-labelledby="featured-title">
       <div class="section-heading"><h2 id="featured-title">Featured articles</h2></div>
-      <ul class="article-grid article-grid--featured list-none">${featured.map(slug => articleCard(bySlug.get(slug), url)).join('')}</ul>
+      <ul class="article-grid article-grid--network list-none">${franchise.featured.map(slug => articleCard(bySlug.get(slug), url)).join('')}</ul>
     </section>
     <section class="home-section" aria-labelledby="news-title">
       <div class="section-heading"><h2 id="news-title">Franchise news</h2><a href="${url('news/')}">News archive</a></div>
-      <ul class="news-panel list-none">${news.slice(0, 2).map(item => newsItem(item, url, true)).join('')}</ul>
+      <ul class="news-panel list-none">${news.filter(item => bySlug.get(item.article).franchise === franchise.slug).slice(0, 2).map(item => newsItem(item, url, true)).join('')}</ul>
     </section>
   </div>`;
+}
+
+function seriesPage(franchise, url) {
+  if (franchise.slug === 'dot-hack') return hackHome(url);
+  const entries = articles.filter(article => article.franchise === franchise.slug);
+  const groups = categories.filter(category => entries.some(article => article.category === category.slug));
+  return `${breadcrumb([['Home', url()], [franchise.title, '']])}
+    ${seriesNav(url, franchise.slug)}
+    <header class="series-header series--${franchise.slug}">
+      <div class="series-header-body">
+        <p class="eyebrow">${escape(franchise.kicker)}</p>
+        <h1>${escape(franchise.title)}</h1>
+        <p>${escape(franchise.description)}</p>
+        <div class="series-actions">${articleLink(franchise.start, url, 'Start here')}<a href="${url(searchPath(franchise.slug))}">Search this franchise</a><a href="${url('timeline/#timeline-' + franchise.slug)}">See the timeline</a></div>
+      </div>
+      <span class="series-header-mark" aria-hidden="true"></span>
+    </header>
+    <section class="home-section" aria-labelledby="series-featured">
+      <div class="section-heading"><h2 id="series-featured">Featured articles</h2><a href="${url(searchPath(franchise.slug))}">All ${entries.length} articles</a></div>
+      <ul class="article-grid article-grid--network list-none">${franchise.featured.map(slug => articleCard(bySlug.get(slug), url)).join('')}</ul>
+    </section>
+    ${groups.map(group => `<section class="browse-group series-browse">
+      <div class="section-heading"><h2>${escape(group.title)}</h2><a href="${escape(url(searchPath(franchise.slug, group.slug)))}">View category</a></div>
+      ${cardList(alpha(entries.filter(article => article.category === group.slug)), url)}
+    </section>`).join('')}`;
 }
 
 function categoryNav(url, selected = '') {
@@ -162,7 +243,7 @@ const alpha = entries => [...entries].sort((a, b) => a.title.localeCompare(b.tit
 function browse(url, slug = '') {
   const category = byCategory.get(slug);
   const title = category?.title ?? 'Browse the archive';
-  const description = category?.description ?? 'Find articles by category, from the original PlayStation 2 games to the most recent projects.';
+  const description = category?.description ?? 'Find games, anime, characters, and lore across all four franchises.';
   const trail = [['Home', url()], ...(category ? [['Browse', url('browse/')]] : []), [title, '']];
   const content = category
     ? `<h2 class="visually-hidden">Articles in ${escape(title)}</h2>${cardList(alpha(articles.filter(article => article.category === slug)), url)}`
@@ -172,17 +253,23 @@ function browse(url, slug = '') {
       </section>`).join('');
   return `${breadcrumb(trail)}
     <header class="page-heading"><h1>${escape(title)}</h1><p>${escape(description)}</p></header>
-    ${categoryNav(url, slug)}${content}`;
+    ${seriesNav(url)}${categoryNav(url, slug)}${content}`;
 }
 
 function articlePage(article, url) {
   const category = byCategory.get(article.category);
-  const trail = [['Home', url()], ['Browse', url('browse/')], [category.title, url(categoryPath(category.slug))], [article.title, '']];
-  const file = ['characters', 'lore'].includes(article.category) ? 'world' : article.category;
+  const franchise = byFranchise.get(article.franchise);
+  const trail = [['Home', url()], [franchise.title, url(seriesPath(franchise.slug))], [category.title, url(searchPath(franchise.slug, category.slug))], [article.title, '']];
+  const hackFile = ['characters', 'lore'].includes(article.category) ? 'world' : article.category;
+  const file = franchise.slug === 'dot-hack' ? hackFile : 'franchise-articles';
+  const storySections = article.spoiler?.sections ?? [];
   const spoiler = article.spoiler
     ? `<details class="spoiler-panel" data-spoiler id="story-notes">
         <summary>${icon('eye')}<span><strong>Story spoilers</strong><small>${escape(article.spoiler.warning)}</small></span></summary>
-        <div class="spoiler-content">${paragraphs(article.spoiler.paragraphs)}</div>
+        <div class="spoiler-content">
+          ${paragraphs(article.spoiler.paragraphs ?? [])}
+          ${storySections.map(section => `<section><h3>${escape(section.heading)}</h3>${paragraphs(section.paragraphs)}</section>`).join('')}
+        </div>
       </details>`
     : '';
   const related = article.related.map(slug => `<li>${articleLink(slug, url)}</li>`).join('');
@@ -193,7 +280,7 @@ function articlePage(article, url) {
   return `${breadcrumb(trail)}
   <article class="wiki-article">
     <header class="page-heading article-heading">
-      <p class="eyebrow">${escape(category.title)} <span>·</span> ${escape(article.era)}</p>
+      <p class="eyebrow">${escape(franchise.title)} <span>·</span> ${escape(article.era)}</p>
       <h1>${escape(article.title)}</h1>
       <p>${escape(article.summary)}</p>
     </header>
@@ -224,32 +311,41 @@ function articlePage(article, url) {
   </article>`;
 }
 
+function timelineEntries(items, url, heading = 'h3') {
+  return `<ol class="timeline list-none">${items.map(([year, title, description, links, source]) => `<li class="timeline-item">
+      <div class="timeline-year">${escape(year)}</div>
+      <div class="timeline-content">
+        <${heading}>${escape(title)}</${heading}>
+        <p>${escape(description)}</p>
+        <ul class="list-none timeline-links">${links.map(slug => `<li>${articleLink(slug, url)}</li>`).join('')}</ul>
+        <div class="timeline-source">${sourceLink(source)}</div>
+      </div>
+    </li>`).join('')}</ol>`;
+}
+
 function timeline(url) {
-  const entries = items => items.map(([year, title, description, links, source]) => `<li class="timeline-item">
-    <div class="timeline-year">${year}</div>
-    <div class="timeline-content">
-      <h3>${escape(title)}</h3>
-      <p>${escape(description)}</p>
-      <ul class="list-none timeline-links">${links.map(slug => `<li>${articleLink(slug, url)}</li>`).join('')}</ul>
-      <div class="timeline-source">${sourceLink(source)}</div>
-    </div>
-  </li>`).join('');
-  return `${breadcrumb([['Home', url()], ['Timeline', '']])}
-    <header class="page-heading"><h1>Series timeline</h1><p>Follow when the games and anime came out, or when their stories take place.</p></header>
-    <nav class="category-nav" aria-label="Timeline sections"><a class="chip" href="#releases">Release history</a><a class="chip" href="#story">In-universe dates</a></nav>
-    <section class="timeline-section" id="releases">
-      <h2>Release history</h2><p>Selected milestones, starting with the original Japanese releases.</p>
-      <ol class="timeline list-none">${entries(releaseTimeline)}</ol>
-    </section>
-    <section class="timeline-section" id="story">
-      <h2>In-universe dates</h2><p>The years in which the main early stories take place.</p>
-      <ol class="timeline list-none">${entries(storyTimeline)}</ol>
+  const timelines = franchises.map(franchise => {
+    const subtitle = franchise.slug === 'cyberpunk' ? 'Selected in-universe dates.' : 'Selected release milestones.';
+    const contents = franchise.timeline
+      ? `<p>${subtitle}</p>${timelineEntries(franchise.timeline, url)}`
+      : `<h3 id="releases">Release history</h3><p>Selected milestones, starting with the original Japanese releases.</p>
+        ${timelineEntries(releaseTimeline, url, 'h4')}
+        <h3 id="story">In-universe dates</h3><p>The years in which the main early stories take place.</p>
+        ${timelineEntries(storyTimeline, url, 'h4')}`;
+    return `<section class="timeline-section" id="timeline-${franchise.slug}">
+      <div class="section-heading"><h2>${escape(franchise.title)}</h2><a href="${url(seriesPath(franchise.slug))}">Franchise home</a></div>
+      ${contents}
     </section>`;
+  }).join('');
+  return `${breadcrumb([['Home', url()], ['Timeline', '']])}
+    <header class="page-heading"><h1>Franchise timelines</h1><p>Release milestones and story dates, organized by franchise.</p></header>
+    <nav class="category-nav" aria-label="Timeline sections">${franchises.map(franchise => `<a class="chip" href="#timeline-${franchise.slug}">${escape(franchise.title)}</a>`).join('')}</nav>
+    ${timelines}`;
 }
 
 function newsPage(url) {
   return `${breadcrumb([['Home', url()], ['News', '']])}
-    <header class="page-heading"><h1>Franchise news</h1><p>Selected announcements and release milestones from the people who make .hack.</p></header>
+    <header class="page-heading"><h1>Franchise news</h1><p>Selected announcements and release milestones from the studios and publishers.</p></header>
     <ul class="news-panel news-panel--wide list-none">${news.map(item => newsItem(item, url)).join('')}</ul>`;
 }
 
@@ -258,10 +354,18 @@ function searchPage(url) {
     <header class="page-heading"><h1>Search the archive</h1><p>Find a title, character, or term from The World.</p></header>
     ${searchForm(url, true)}
     <div class="search-controls" data-search-controls hidden>
-      <label for="search-category">Category</label>
-      <select id="search-category" data-search-category><option value="">All categories</option>
-        ${categories.map(category => `<option value="${category.slug}">${escape(category.title)}</option>`).join('')}
-      </select>
+      <div>
+        <label for="search-franchise">Franchise</label>
+        <select id="search-franchise" data-search-franchise><option value="">All franchises</option>
+          ${franchises.map(franchise => `<option value="${franchise.slug}">${escape(franchise.title)}</option>`).join('')}
+        </select>
+      </div>
+      <div>
+        <label for="search-category">Category</label>
+        <select id="search-category" data-search-category><option value="">All categories</option>
+          ${categories.map(category => `<option value="${category.slug}">${escape(category.title)}</option>`).join('')}
+        </select>
+      </div>
     </div>
     <section aria-labelledby="search-results-title" data-search-results data-index-url="${url('assets/search-index.json')}" data-article-base="${url('article/')}">
       <h2 class="visually-hidden" id="search-results-title">Search results</h2>
@@ -274,7 +378,7 @@ function searchPage(url) {
 
 function about(url) {
   return `${breadcrumb([['Home', url()], ['Contribute', '']])}
-    <header class="page-heading"><h1>About the archive</h1><p>A fan-maintained reference for the .hack games and the stories they share with other media.</p></header>
+    <header class="page-heading"><h1>About the archive</h1><p>A shared reference for fans of Dragon Ball, Gundam, .hack, and Cyberpunk.</p></header>
     <div class="article-body prose">
       <section class="article-section"><h2>How to contribute</h2>
         <p>Use Edit on GitHub at the bottom of an article to propose a correction. You can also open an issue to request an article, point out a broken link, or flag a spoiler.</p>
@@ -288,7 +392,7 @@ function about(url) {
         <p>Prefer a publisher page, official game material, or the work itself. Label player guides and fan interpretations and mark sources that contain plot details.</p>
       </section>
       <section class="article-section"><h2>Credits</h2>
-        <p>.hack and related names belong to their respective rights holders. The archive uses original summaries and artwork made for this site.</p>
+        <p>The series names and characters belong to their respective rights holders. The archive uses original summaries and artwork made for this site.</p>
       </section>
     </div>`;
 }
@@ -306,6 +410,7 @@ function validateContent() {
   for (const article of articles) {
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(article.slug)) throw new Error(`Invalid slug: ${article.slug}`);
     if (!byCategory.has(article.category)) throw new Error(`Unknown category on ${article.slug}`);
+    if (!byFranchise.has(article.franchise)) throw new Error(`Unknown franchise on ${article.slug}`);
     if (!article.sections.length || !article.sources.length) throw new Error(`Missing content on ${article.slug}`);
     for (const related of article.related) {
       if (!bySlug.has(related)) throw new Error(`Unknown related article: ${article.slug} → ${related}`);
@@ -314,8 +419,10 @@ function validateContent() {
       if (!Object.hasOwn(sources, ref)) throw new Error(`Unknown source: ${article.slug} → ${ref}`);
     }
   }
-  for (const slug of featured) {
-    if (!bySlug.has(slug)) throw new Error(`Unknown featured article: ${slug}`);
+  for (const franchise of franchises) {
+    for (const slug of [franchise.start, ...franchise.featured]) {
+      if (bySlug.get(slug)?.franchise !== franchise.slug) throw new Error(`Invalid franchise feature: ${slug}`);
+    }
   }
 }
 
@@ -331,19 +438,22 @@ await cp(join(projectDir, 'public'), outputDir, { recursive: true, force: true }
 await writeFile(join(outputDir, '.nojekyll'), '');
 
 // Only include reader-safe fields here. Story notes stay out of client-side search.
-const index = articles.map(({ slug, title, category, era, type, summary, aliases }) => ({
-  slug, title, category, era, type, summary, aliases,
+const index = articles.map(({ slug, title, category, era, type, summary, aliases, franchise }) => ({
+  slug, title, category, era, type, summary, aliases, franchise, franchiseName: byFranchise.get(franchise).title,
 }));
 await writeFile(join(outputDir, 'assets', 'search-index.json'), JSON.stringify(index));
 
 await Promise.all([
-  writePage('index.html', { description: 'A fan wiki covering .hack games, characters, stories, and play guides.', content: home }),
-  writePage('browse/index.html', { title: 'Browse', description: 'Browse every article in the .hack Archive.', content: browse, depth: 1, active: 'browse/' }),
-  writePage('timeline/index.html', { title: 'Series timeline', description: 'Selected .hack release and story dates.', content: timeline, depth: 1, active: 'timeline/' }),
-  writePage('news/index.html', { title: 'Franchise news', description: 'Selected .hack announcements and release dates.', content: newsPage, depth: 1, active: 'news/' }),
-  writePage('search/index.html', { title: 'Search', description: 'Search the .hack Archive.', content: searchPage, depth: 1, active: 'search/' }),
+  writePage('index.html', { description: 'Linked fan wikis for Dragon Ball, Gundam, .hack, and Cyberpunk.', content: home }),
+  writePage('browse/index.html', { title: 'Browse', description: 'Browse every article in Series Archive.', content: browse, depth: 1, active: 'browse/' }),
+  writePage('timeline/index.html', { title: 'Franchise timelines', description: 'Selected release and story dates across the four franchises.', content: timeline, depth: 1, active: 'timeline/' }),
+  writePage('news/index.html', { title: 'Franchise news', description: 'Selected franchise announcements and release dates.', content: newsPage, depth: 1, active: 'news/' }),
+  writePage('search/index.html', { title: 'Search', description: 'Search Series Archive.', content: searchPage, depth: 1, active: 'search/' }),
   writePage('about/index.html', { title: 'About and contributions', description: 'Help improve the .hack Archive.', content: about, depth: 1, active: 'about/' }),
-  writePage('404.html', { title: 'Page not found', description: 'Find the page you were looking for in the .hack Archive.', content: missing, absolute: true, active: '404' }),
+  writePage('404.html', { title: 'Page not found', description: 'Find the page you were looking for in Series Archive.', content: missing, absolute: true, active: '404' }),
+  ...franchises.map(franchise => writePage(`${seriesPath(franchise.slug)}index.html`, {
+    title: franchise.title, description: franchise.description, depth: 2, active: 'series/', content: url => seriesPage(franchise, url),
+  })),
   ...categories.map(category => writePage(`${categoryPath(category.slug)}index.html`, {
     title: category.title, description: category.description, depth: 2, active: 'browse/', content: url => browse(url, category.slug),
   })),
@@ -363,4 +473,4 @@ await writeFile(join(outputDir, 'version.json'), JSON.stringify({
   revision: process.env.GITHUB_SHA ?? process.env.CF_PAGES_COMMIT_SHA ?? revision,
   articles: articles.length,
 }));
-console.log(`Built ${articles.length} articles and ${categories.length} categories in dist/.`);
+console.log(`Built ${articles.length} articles across ${franchises.length} franchises in dist/.`);
