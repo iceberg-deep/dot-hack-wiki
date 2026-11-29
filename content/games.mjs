@@ -30,7 +30,7 @@ export const games = [
   {
     slug: 'gu-rebirth', title: '.hack//G.U. Vol. 1 Rebirth', category: 'games', era: 'G.U. era', type: 'Game',
     aliases: ['Vol 1', 'G.U. 1', 'GU Rebirth', 'Saitan'],
-    summary: 'G.U. opens with Haseo searching The World R:2 for the player known as Tri-Edge.',
+    summary: 'G.U. opens with Haseo searching The World R:2 for the rumored player killer called Tri-Edge.',
     facts: [['Series position', 'First G.U. volume'], ['Original platform', 'PlayStation 2'], ['Japanese release', '2006'], ['Story setting', '2017']],
     sections: [
       section('Opening premise', 'Haseo returns to a rebuilt version of The World looking for Tri-Edge. The opening establishes his reputation as a hunter of player killers and introduces new allies who see a different side of him.'),
@@ -39,9 +39,9 @@ export const games = [
     ],
     spoiler: {
       warning: 'Reveals events from the opening of Rebirth.',
-      paragraphs: ['When Haseo finally reaches Tri-Edge at the cathedral, the encounter ends in a Data Drain that resets Haseo to level 1. His early trips establish the rhythm of rebuilding his abilities while investigating what happened to Shino.'],
+      paragraphs: ['At the cathedral, Haseo confronts the figure he believes is Tri-Edge. The encounter ends in a Data Drain that resets him to level 1. His early trips establish the rhythm of rebuilding his abilities while investigating what happened to Shino.'],
     },
-    related: ['last-recode', 'haseo', 'the-world-r2', 'gu-desktop', 'gu-play-tips', 'gu-reminisce'],
+    related: ['last-recode', 'haseo', 'the-world-r2', 'gu-desktop', 'gu-play-tips', 'gu-reminisce', 'aida', 'tri-edge'],
     sources: ['rebirth', 'manual', 'walkthrough', 'lastRecode'],
   },
   {
@@ -53,7 +53,7 @@ export const games = [
       section('When to play', 'Finish Rebirth before starting Reminisce. Use a completed save when the game offers conversion if you want to continue the same playthrough. This is the middle of the original trilogy.'),
       section('Returning to The World', 'Revisit the desktop when a story sequence ends. Invitations, event clues, and side activities can arrive through different screens. If working toward completion, keep a separate save for this volume.'),
     ],
-    related: ['gu-rebirth', 'gu-redemption', 'last-recode', 'gu-desktop', 'gu-completion'],
+    related: ['gu-rebirth', 'gu-redemption', 'last-recode', 'gu-desktop', 'gu-completion', 'aida', 'tri-edge'],
     sources: ['history', 'reminisce', 'walkthrough2', 'completion'],
   },
   {
@@ -65,7 +65,7 @@ export const games = [
       section('When to play', 'Play Redemption after Reminisce. A converted save carries your playthrough into the trilogy’s last volume. On Last Recode, Reconnection continues after this chapter.'),
       section('Before moving on', 'The completion guide distinguishes the volume’s story ending from optional content. Keep your completed file and a separate backup so you can revisit side activities or review the ending at your own pace.'),
     ],
-    related: ['gu-reminisce', 'gu-reconnection', 'last-recode', 'terminal-disc', 'gu-completion'],
+    related: ['gu-reminisce', 'gu-reconnection', 'last-recode', 'terminal-disc', 'gu-completion', 'aida', 'tri-edge'],
     sources: ['history', 'redemption', 'walkthrough3', 'launch'],
   },
   {
