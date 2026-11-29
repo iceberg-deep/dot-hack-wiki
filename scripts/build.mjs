@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -6,7 +7,15 @@ import { franchises } from '../content/franchises.mjs';
 import { sources } from '../content/sources.mjs';
 
 const projectDir = fileURLToPath(new URL('../', import.meta.url));
+const publicDir = join(projectDir, 'public');
 const outputDir = join(projectDir, 'dist');
+const stylesheet = await versionedAsset('assets/style.css');
+const portraitPaths = new Map(await Promise.all(
+  articles.filter(article => article.portrait).map(async ({ slug }) => [
+    slug,
+    await versionedAsset(`assets/characters/${slug}.png`),
+  ]),
+));
 const repository = 'https://github.com/iceberg-deep/dot-hack-wiki';
 const siteBase = (process.env.SITE_BASE ?? '').replace(/\/$/, '');
 const bySlug = new Map(articles.map(article => [article.slug, article]));
@@ -22,6 +31,12 @@ const pathTo = slug => `article/${slug}/`;
 const categoryPath = slug => `browse/${slug}/`;
 const seriesPath = slug => `series/${slug}/`;
 const icon = name => `<span class="icon icon--${name}" aria-hidden="true"></span>`;
+
+async function versionedAsset(path) {
+  const contents = await readFile(join(publicDir, path));
+  const version = createHash('sha256').update(contents).digest('hex').slice(0, 12);
+  return `${path}?v=${version}`;
+}
 
 function searchPath(franchise, category) {
   const search = new URLSearchParams({ franchise });
@@ -51,7 +66,7 @@ function layout({ title, description, content, depth = 0, active = '', absolute 
   <title>${escape(title ? title + ' | Series Archive' : 'Series Archive')}</title>
   <meta name="description" content="${escape(description)}">
   <link rel="icon" href="${url('assets/favicon.png')}" type="image/png">
-  <link rel="stylesheet" href="${url('assets/style.css')}">
+  <link rel="stylesheet" href="${url(stylesheet)}">
   <script src="${url('assets/app.js')}" defer></script>
 </head>
 <body>
@@ -264,7 +279,7 @@ function articlePage(article, url) {
   const file = franchise.slug === 'dot-hack' ? hackFile : 'franchise-articles';
   const portrait = article.portrait
     ? `<div class="character-portrait">
-        <img src="${url(`assets/characters/${article.slug}.png`)}" alt="${escape(article.portrait)}" decoding="async">
+        <img src="${url(portraitPaths.get(article.slug))}" alt="${escape(article.portrait)}" decoding="async">
       </div>`
     : '';
   const storySections = article.spoiler?.sections ?? [];
@@ -439,7 +454,7 @@ async function writePage(file, options) {
 
 validateContent();
 await mkdir(outputDir, { recursive: true });
-await cp(join(projectDir, 'public'), outputDir, { recursive: true, force: true });
+await cp(publicDir, outputDir, { recursive: true, force: true });
 await writeFile(join(outputDir, '.nojekyll'), '');
 
 // Only include reader-safe fields here. Story notes stay out of client-side search.
