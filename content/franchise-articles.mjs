@@ -10,7 +10,7 @@ const dragonBall = [
       section('How the adventure begins', 'Goku lives far from the city when Bulma brings him into her search for the Dragon Balls. Their trip introduces the series through exploration, martial arts, and comedy. Its cast and stakes grow over the course of the serialization.'),
       section('Reading the English editions', 'VIZ published the original run in English as Dragon Ball and Dragon Ball Z. Start with Dragon Ball volume 1 for Goku and Bulma’s first meeting. The Z books continue the same original Japanese serialization.'),
     ],
-    related: ['dragon-balls', 'dragon-ball-anime', 'dragon-ball-z-kai', 'dragon-ball-super'],
+    related: ['dragon-balls', 'dragon-ball-anime', 'dragon-ball-z-kai', 'dragon-ball-super', 'dragon-ball-emperor-pilaf', 'dragon-ball-red-ribbon-army', 'dragon-ball-korin-tower'],
     sources: ['dragonOfficial', 'dragonManga'],
   },
   {
@@ -85,6 +85,60 @@ const dragonBall = [
     related: ['dragon-ball-z-kai', 'dragon-ball-super', 'dragon-ball-daima'],
     sources: ['sparking', 'sparkingLaunch'],
   },
+  {
+    slug: 'dragon-ball-emperor-pilaf', title: 'Emperor Pilaf', category: 'characters', era: 'Original series', type: 'Character',
+    aliases: ['Pilaf Saga', 'Pilaf Gang', 'Pilaf’s Castle', 'Emperor Pilaf', 'Shu and Mai'],
+    summary: 'From his castle, Pilaf sends Shu and Mai after the Dragon Balls. He wants one wish to make the world his.',
+    facts: [['Allies', 'Shu and Mai'], ['Base', 'Pilaf’s Castle'], ['Objective', 'Wish for world domination']],
+    sections: [
+      section('The castle and the hunt', 'Pilaf’s castle has a dungeon, and its resident emperor means to put it to use. He has Shu and Mai gather the Dragon Balls while he makes plans for what Shenron will grant. Their hunt brings them up against Goku, Bulma, and the companions gathered along the way.'),
+      section('The Pilaf Gang', 'Shu and Mai carry out Pilaf’s scouting and schemes. Traps and machines give the three of them a reach they lack as fighters, and their conviction that the next plan will work is part of the original series’ comedy.'),
+    ],
+    spoiler: {
+      warning: 'Read after the first Dragon Ball hunt in the original manga or anime.',
+      paragraphs: [
+        'Pilaf succeeds in summoning Shenron, but Oolong calls out his own wish before Pilaf can speak. His prisoners have denied him the wish even while he controls the castle.',
+      ],
+    },
+    related: ['dragon-ball-manga', 'dragon-balls', 'dragon-ball-anime', 'dragon-ball-red-ribbon-army'],
+    sources: ['dragonPilafCastle', 'dragonPilafTeam', 'dragonPilafWiki'],
+  },
+  {
+    slug: 'dragon-ball-red-ribbon-army', title: 'Red Ribbon Army', category: 'lore', era: 'Original series', type: 'Faction',
+    aliases: ['Red Ribbon Army arc', 'RRA', 'Commander Red', 'Staff Officer Black', 'Muscle Tower', 'General Blue', 'Tao Pai Pai'],
+    summary: 'The search for the Dragon Balls puts Goku in the path of a private army with forts, soldiers, and weapons at its command.',
+    facts: [['Commander', 'Commander Red'], ['Second in command', 'Staff Officer Black'], ['Known outpost', 'Muscle Tower']],
+    sections: [
+      section('Garrisons and generals', 'Commander Red sends officers after the Dragon Balls while Goku searches for his grandfather’s Four-Star Ball. At Muscle Tower, the army has taken the village chief captive. Goku climbs through General White’s fortress to free him.'),
+      section('The pursuit of Goku', 'The army can shift its search between officers and bases. When the army hires the mercenary Tao Pai Pai, Goku seeks help at Korin Tower. The army’s original campaign begins in the childhood story, and its name returns in later Dragon Ball works.'),
+    ],
+    spoiler: {
+      warning: 'Read after Goku reaches Red Ribbon Army headquarters in the original story.',
+      paragraphs: [
+        'Commander Red has been using the army’s resources to arrange a personal wish to become taller. Learning this breaks Staff Officer Black’s loyalty. The concealed motive brings the chain of command apart at headquarters.',
+      ],
+    },
+    related: ['dragon-ball-manga', 'dragon-balls', 'dragon-ball-korin-tower', 'dragon-ball-z-kai'],
+    sources: ['dragonCommanderRed', 'dragonRibbonGoku', 'dragonRibbonWiki'],
+  },
+  {
+    slug: 'dragon-ball-korin-tower', title: 'Korin Tower', category: 'lore', era: 'Original series', type: 'Location',
+    aliases: ['Karin Tower', 'Karin Sanctuary', 'Korin', 'Karin', 'Sacred Water', 'Super Holy Water', 'Senzu Beans'],
+    summary: 'Above the forest of Korin’s Sacred Land, a cat hermit guards the Sacred Water. Goku climbs the tower to prepare for another encounter with Tao Pai Pai.',
+    facts: [['Resident', 'Korin, also translated as Karin'], ['At the base', 'Bora and Upa’s home'], ['First major arc', 'Red Ribbon Army']],
+    sections: [
+      section('From the forest to the summit', 'Bora and his son Upa live at the foot of the tower in the Sacred Land of Korin. Its pillar rises far above the trees. In the Red Ribbon Army arc, Goku scales it in search of water said to grant him the strength he needs to face Tao Pai Pai.'),
+      section('The hermit’s trial', 'Korin, the cat hermit who lives at the summit, challenges Goku to take the water from him. The climb only brings him to the beginning of his training. Korin also grows Senzu Beans, which restore strength when eaten.'),
+    ],
+    spoiler: {
+      warning: 'Read after Goku completes his first training with Korin.',
+      paragraphs: [
+        'The water Goku wins is ordinary. Reaching the summit and trying to catch Korin have already strengthened him. The trial makes Goku work for the change he expected a single drink to give him.',
+      ],
+    },
+    related: ['dragon-ball-red-ribbon-army', 'dragon-balls', 'dragon-ball-manga', 'dragon-ball-anime'],
+    sources: ['dragonKorinProfile', 'dragonKorinSanctuary', 'dragonKorinWiki'],
+  },
 ];
 
 const gundam = [
@@ -107,7 +161,7 @@ const gundam = [
         section('A Baoa Qu · Episodes 42–43', 'The Federation attacks Zeon’s fortress at A Baoa Qu. The Gundam and Char’s Zeong cripple each other, and the two pilots fight on foot. Char kills Kycilia Zabi as she tries to leave the fortress. With the White Base disabled, Amuro uses his perception to guide his friends toward safety, then escapes in the Core Fighter and rejoins them as the battle ends.'),
       ],
     },
-    related: ['gundam-universal-century', 'gundam-one-year-war', 'gundam-rx-78-2', 'gundam-wing'],
+    related: ['gundam-universal-century', 'gundam-one-year-war', 'gundam-rx-78-2', 'gundam-wing', 'gundam-side-7', 'gundam-white-base', 'gundam-zeon'],
     sources: ['gundamOriginal', 'gundamOfficial', 'gundamEpisode10', 'gundamEpisode19', 'gundamEpisode29', 'gundamEpisode41', 'gundamEpisode43', 'gundamFinale'],
   },
   {
@@ -182,6 +236,42 @@ const gundam = [
     related: ['gundam-rx-78-2', 'gundam-wing', 'gundam-witch-from-mercury'],
     sources: ['gundamBreaker', 'gundamBreakerLaunch'],
   },
+  {
+    slug: 'gundam-side-7', title: 'Side 7', category: 'lore', era: 'Universal Century', type: 'Space colony',
+    aliases: ['Side 7 colony', 'Side Seven', 'Noa colony', 'Operation V', 'Gundam Rising'],
+    summary: 'Side 7 is an unfinished colony in U.C. 0079. The Federation’s secret mobile suit trials bring the war to the place Amuro Ray calls home.',
+    facts: [['War era', 'Universal Century 0079'], ['Location', 'Earth–Moon L3 region'], ['Seen in', 'Mobile Suit Gundam, episode 1']],
+    sections: [
+      section('A colony under construction', 'A Side groups space colonies, but Side 7 has only one unfinished colony when the original series begins. Civilians live there while the Earth Federation uses part of it to test the mobile suits developed under Operation V. The same walls shelter Amuro Ray’s home and the secret that draws Zeon there.'),
+      section('The attack', 'When Zeon’s Zakus enter Side 7, Amuro takes the controls of an RX-78-2 Gundam. Refugees leave the damaged colony aboard White Base. The raid opens the series, and the flight aboard White Base carries its survivors into the larger war.'),
+    ],
+    related: ['mobile-suit-gundam', 'gundam-white-base', 'gundam-rx-78-2', 'gundam-one-year-war', 'gundam-zeon'],
+    sources: ['gundamOriginal', 'gundamEpisode1', 'gundamSide7Wiki'],
+  },
+  {
+    slug: 'gundam-white-base', title: 'White Base', category: 'lore', era: 'Universal Century', type: 'Warship',
+    aliases: ['SCV-70 White Base', 'White Base crew', 'Bright Noa', 'Pegasus-class', 'Trojan Horse'],
+    summary: 'White Base leaves Side 7 carrying refugees and the prototype Gundam. The short-handed crew soon depends on civilians to keep the ship moving.',
+    facts: [['Affiliation', 'Earth Federation Forces'], ['Class', 'Pegasus-class assault carrier'], ['Command during the series', 'Bright Noa']],
+    sections: [
+      section('A carrier with refugees aboard', 'White Base comes to Side 7 as a Federation carrier connected to Operation V. After the Zeon raid it takes aboard survivors alongside the prototype mobile suits. The Gundam’s bay and the refugees’ quarters share one hull as the ship leaves the colony.'),
+      section('A crew assembled under fire', 'Bright Noa takes command of a crew short on experience and personnel. Amuro pilots the Gundam, and other young people on board take on duties as the ship moves through the war. Their dependence on White Base gives the series a single place to return to, even when the fighting shifts from space to Earth.'),
+    ],
+    related: ['mobile-suit-gundam', 'gundam-side-7', 'gundam-rx-78-2', 'gundam-one-year-war', 'gundam-zeon'],
+    sources: ['gundamOriginal', 'gundamEpisode1', 'gundamWhiteBaseWiki'],
+  },
+  {
+    slug: 'gundam-zeon', title: 'Principality of Zeon', category: 'lore', era: 'Universal Century', type: 'Faction',
+    aliases: ['Zeon', 'Duchy of Zeon', 'Side 3', 'Zabi family', 'Degwin Zabi', 'Zeon Zum Deikun', 'Zaku II'],
+    summary: 'The Principality rules Side 3 under the Zabi family. Its war against the Earth Federation defines the original Mobile Suit Gundam.',
+    facts: [['Territory', 'Side 3'], ['Ruling family', 'Zabi'], ['Major conflict', 'One Year War']],
+    sections: [
+      section('From republic to principality', 'Zeon Zum Deikun led the republic that preceded the Principality. After his death, Degwin Zabi took power and the Zabi family consolidated its rule in Side 3. The movement for space-colony independence became bound to the fortunes of a single household.'),
+      section('Zeon in U.C. 0079', 'The Principality goes to war against the Earth Federation, with mobile suits such as the Zaku II giving its forces an early advantage. The original series introduces that power at Side 7, where a raid on Federation prototypes reaches the civilian colony around them.'),
+    ],
+    related: ['gundam-universal-century', 'gundam-one-year-war', 'mobile-suit-gundam', 'gundam-side-7', 'gundam-white-base'],
+    sources: ['gundamOfficial', 'gundamHistory', 'gundamZeonWiki'],
+  },
 ];
 
 const cyberpunk = [
@@ -194,7 +284,7 @@ const cyberpunk = [
       section('Why the city matters', 'Night City is a place where powerful corporations, independent crews, and residents compete for space and opportunity. A tabletop group can build its own story there. The video game and animated series use the city to follow particular characters and neighborhoods.'),
       section('The city changes with the year', 'Cyberpunk RED shows the city rebuilding in 2045. Cyberpunk 2077 returns to a later version in which technology, commerce, and street life have developed further. Identify the date or the story when reading about a district or faction.'),
     ],
-    related: ['cyberpunk-tabletop', 'cyberpunk-red', 'cyberpunk-2077', 'cyberpunk-edgerunners', 'cyberpunk-netrunners'],
+    related: ['cyberpunk-tabletop', 'cyberpunk-red', 'cyberpunk-2077', 'cyberpunk-edgerunners', 'cyberpunk-netrunners', 'cyberpunk-arasaka', 'cyberpunk-fourth-corporate-war', 'cyberpunk-datakrash'],
     sources: ['cyberTabletop', 'cyberGame', 'cyberMission'],
   },
   {
@@ -280,6 +370,42 @@ const cyberpunk = [
     ],
     related: ['cyberpunk-tabletop', 'cyberpunk-night-city', 'cyberpunk-edgerunners', 'cyberpunk-netrunners'],
     sources: ['cyberGenre', 'cyberAesthetic', 'cyberTabletop'],
+  },
+  {
+    slug: 'cyberpunk-datakrash', title: 'DataKrash', category: 'lore', era: 'Fourth Corporate War', type: 'Historical event',
+    aliases: ['Data Krash', 'Old NET', 'Rache Bartmoss', 'RABIDS', 'R.A.B.I.D.S.', 'Blackwall'],
+    summary: 'The DataKrash left the old NET full of corrupted data and hostile programs. The world of Cyberpunk RED still has to live with what survived.',
+    facts: [['In-universe year', '2022'], ['Associated netrunner', 'Rache Bartmoss'], ['Affected network', 'The old global NET']],
+    sections: [
+      section('The fall of the old NET', 'During the Fourth Corporate War, programs created by Rache Bartmoss spread through the global NET after his death. They destroyed or corrupted data and left much of the network dangerous to enter. The fragments of its old infrastructure remained long after ordinary users lost access.'),
+      section('What people use instead', 'In the Time of the Red, communities rely on local data pools and organizations run their own isolated networks. By 2077 the Blackwall separates the usable Net from the old sections where rogue intelligences remain. Its presence makes the collapse part of daily life decades after the first failures.'),
+    ],
+    related: ['cyberpunk-fourth-corporate-war', 'cyberpunk-netrunners', 'cyberpunk-red', 'cyberpunk-2077', 'cyberpunk-night-city'],
+    sources: ['cyberRedRulebook', 'cyberDatakrashWiki'],
+  },
+  {
+    slug: 'cyberpunk-fourth-corporate-war', title: 'Fourth Corporate War', category: 'lore', era: 'Early 2020s', type: 'Historical event',
+    aliases: ['4th Corporate War', 'Arasaka versus Militech', 'CINO and OTEC', 'Night City Holocaust', '2023 Night City bombing', 'Time of the Red'],
+    summary: 'A corporate dispute became a war between Arasaka and Militech. In 2023 a nuclear blast left Night City’s center in ruins.',
+    facts: [['Opening dispute', 'CINO and OTEC, 2021'], ['Major combatants', 'Arasaka and Militech'], ['Night City blast', 'August 20, 2023']],
+    sections: [
+      section('Two rivals hire private armies', 'CINO and OTEC were rivals in ocean technology, each after the assets of a failed company. CINO took on Arasaka and OTEC took on Militech. The contractors escalated the fight into a conflict far beyond the corporate acquisition that had started it.'),
+      section('Night City in the aftermath', 'The 2023 blast destroyed Arasaka Towers, and places that survived changed purpose. R. Talsorian’s account of the Forlorn Hope describes the bar becoming a shelter and a clinic for people displaced and injured by the blast. Cyberpunk RED returns to Night City during its long recovery.'),
+    ],
+    related: ['cyberpunk-arasaka', 'cyberpunk-datakrash', 'cyberpunk-red', 'cyberpunk-night-city', 'cyberpunk-tabletop'],
+    sources: ['cyberHopeHistory', 'cyberRedRulebook', 'cyberFourthWarWiki'],
+  },
+  {
+    slug: 'cyberpunk-arasaka', title: 'Arasaka Corporation', category: 'lore', era: 'Across the franchise', type: 'Faction',
+    aliases: ['Arasaka', 'Arasaka Towers', 'Saburo Arasaka', 'Corporate Plaza', 'Arasaka security', 'Arasaka family'],
+    summary: 'Arasaka’s towers look over Night City in 2077. The Japanese megacorporation’s power extends from private security to finance and weapons manufacturing.',
+    facts: [['Origin', 'Japan'], ['Businesses include', 'Security, banking, and manufacturing'], ['Major rival', 'Militech']],
+    sections: [
+      section('A corporation and a family', 'Arasaka sells protection and maintains armed forces of its own. Its wealth gives the company influence in governments as well as boardrooms. In stories set around 2077, that authority is closely tied to Saburo Arasaka and his family.'),
+      section('The towers across the decades', 'Arasaka fights Militech in the Fourth Corporate War and loses its Night City towers in the 2023 blast. The corporation’s return is visible in the headquarters at Corporate Plaza in 2077. For readers moving between settings, the towers locate two different eras of the city’s history.'),
+    ],
+    related: ['cyberpunk-fourth-corporate-war', 'cyberpunk-datakrash', 'cyberpunk-night-city', 'cyberpunk-red', 'cyberpunk-2077'],
+    sources: ['cyberCorpReport', 'cyberHopeHistory', 'cyber2077Booklet', 'cyberArasakaWiki'],
   },
 ];
 

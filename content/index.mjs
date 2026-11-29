@@ -28,7 +28,8 @@ export const releaseTimeline = [
 ];
 
 export const storyTimeline = [
-  ['Before SIGN', 'Fragment lays the groundwork', 'Harald Hoerwick draws on the Epitaph of Twilight for the network game that precedes The World.', ['world-origins', 'epitaph-of-twilight'], 'fragmentOrigins'],
+  ['2005', 'Pluto’s Kiss', 'A worldwide network failure shuts down communications and leaves ALTIMIT OS central to the recovery.', ['plutos-kiss', 'cyberconnect-corporation'], 'ccCorp'],
+  ['Before SIGN', 'Fragment lays the groundwork', 'Harald Hoerwick draws on the Epitaph of Twilight for the network game that precedes The World.', ['fragment-prototype', 'world-origins', 'epitaph-of-twilight'], 'fragmentOrigins'],
   ['2007', 'The World in SIGN', 'The anime’s opening description dates Tsukasa’s story to 2007.', ['sign', 'tsukasa', 'world-origins'], 'sign'],
   ['2010', 'Kite’s story in the original games', 'Bandai Namco dates the original PlayStation 2 storyline to 2010.', ['original-games', 'liminality'], 'series'],
   ['2017', 'The World R:2 in G.U.', 'The return to a rebuilt version of The World is set seven years after the first games.', ['roots', 'the-world-r2', 'last-recode'], 'lastRecode'],

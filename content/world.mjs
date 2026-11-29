@@ -31,20 +31,68 @@ export const world = [
     summary: 'How Harald Hoerwick built Fragment from Emma Wielant’s Epitaph of Twilight, and what he hoped the game could become.',
     facts: [['Creator', 'Harald Hoerwick'], ['Predecessor', 'Fragment'], ['Literary inspiration', 'The Epitaph of Twilight']],
     sections: [
-      section('From a poem to an online game', 'Harald Hoerwick, a programmer, drew on Emma Wielant’s Epitaph of Twilight when he built the network game Fragment. The poem supplied a fantasy setting and mythology. The World grew out of that project. In the series chronology, players are already logging into The World by the time of SIGN.'),
-      section('Getting back online', 'The fictional network disaster known as Pluto’s Kiss led to restrictions on internet access. ALTIMIT OS survived the incident and became the world standard. The original-game novelization traces the founding of CyberConnect Corporation, known as CC Corp, to that period. It then describes CC Corp releasing Fragment before The World began.'),
+      section('Before the first logins', 'Before it had servers full of players, The World began in a poem. Harald Hoerwick drew on Emma Wielant’s Epitaph of Twilight for the setting and mythology of Fragment. By the time of SIGN, people are logging into the online game that grew out of his work.'),
+      section('After the blackout', 'Pluto’s Kiss left much of the connected world silent. Internet access resumed under new restrictions, and the surviving ALTIMIT OS became the standard. The original-game novelization follows the founding of CyberConnect Corporation, known as CC Corp, and its release of Fragment before The World opened.'),
       section('How the story uncovers it', 'SIGN and the first PlayStation 2 games introduce players who encounter phenomena outside the game’s rules. Liminality follows an investigation from the real world. CyberConnect2’s later novelization of the original games fills in how the poem and Harald’s work fit together, including an explanation by Helba in chapter 53.'),
     ],
     spoiler: {
       warning: 'Reveals the purpose of Harald’s AI and the central mystery of SIGN and the original games.',
       paragraphs: [
-        'Harald fell in love with Emma. After she died, he used her poem as the foundation for Fragment as a way to remember her. He also imagined the child they might have had together. That idea became Aura, an AI Harald hoped would develop the ability to learn through experience.',
+        'In Helba’s reconstruction, Harald loved Emma and returned to her poem after her death. Fragment became his memorial to her, and Aura was the daughter he imagined they might have had. Harald designed her as an artificial intelligence that could learn through experience.',
         'Harald built a system to bring Aura to maturity. That system, Morganna Mode Gone, developed a sense of its own identity. It resisted Aura’s awakening because completing its work would end its purpose. The conflict inside the game grew out of that tension between the two intelligences.',
         'CyberConnect2’s novelization presents some of Harald’s motives through Helba’s reconstruction. Its account of the AI’s growth gives context for why SIGN and the original games show different stages of the same hidden project.',
       ],
     },
-    related: ['harald-hoerwick', 'emma-wielant', 'epitaph-of-twilight', 'aura', 'sign', 'liminality', 'the-world'],
+    related: ['harald-hoerwick', 'emma-wielant', 'epitaph-of-twilight', 'aura', 'sign', 'liminality', 'the-world', 'plutos-kiss', 'fragment-prototype', 'cyberconnect-corporation'],
     sources: ['fragmentOrigins', 'epitaphText', 'ccCorp', 'fragmentLaunch', 'worldSystem', 'signOrigins', 'liminality'],
+  },
+  {
+    slug: 'plutos-kiss', title: 'Pluto’s Kiss', category: 'lore', era: 'Before The World', type: 'Historical event',
+    aliases: ['Plutos Kiss', 'Pluto\'s Kiss', '2005 network crash', 'Christmas Eve blackout', 'ALTIMIT OS'],
+    summary: 'On Christmas Eve 2005, the connected world in .hack fell silent. The recovery put ALTIMIT OS at the center of a rebuilt internet.',
+    facts: [['In-universe date', 'December 24, 2005'], ['Duration in the lore', '77 minutes'], ['Aftermath', 'ALTIMIT OS became the dominant system']],
+    sections: [
+      section('Christmas Eve', 'The collapse reached beyond home computers. Connected communications and control systems failed around the world. In the series chronology, the network came back after seventy-seven minutes, while governments and the public were still reckoning with what had stopped working.'),
+      section('The network that came back', 'Internet access returned under stricter rules. ALTIMIT OS, which survived the crash, became the prevailing operating system. CyberConnect Corporation later opened Fragment to its first testers. For a public still recovering from the outage, it offered a new place to gather online.'),
+    ],
+    related: ['world-origins', 'fragment-prototype', 'cyberconnect-corporation', 'the-world', 'liminality'],
+    sources: ['ccCorp', 'fragmentLaunch', 'hackPlutosKissWiki'],
+  },
+  {
+    slug: 'fragment-prototype', title: 'Fragment (in-universe game)', category: 'lore', era: 'Before The World', type: 'Game prototype',
+    aliases: ['Fragment beta', 'The World prototype', 'Fragment in-universe', 'Harald’s game', 'Fragment 1024'],
+    summary: 'Harald Hoerwick built Fragment around Emma Wielant’s Epitaph of Twilight. A small group of players entered it before it became The World.',
+    facts: [['Programmer', 'Harald Hoerwick'], ['Literary source', 'Epitaph of Twilight'], ['Beta operator', 'CyberConnect Corporation']],
+    sections: [
+      section('A world drawn from a poem', 'Fragment gave players a place to walk through the mythology Emma Wielant had set down in verse. Harald Hoerwick built the prototype around her Epitaph of Twilight. The poem’s original text is itself hard to recover in the story, leaving readers to piece together what the game inherited from it.'),
+      section('The first players', 'CyberConnect Corporation ran a limited beta. The .hack community wiki records 1,024 testers and an offer of a free upgrade to The World. The PlayStation 2 release called .hack//frägment is a separate entry in the franchise’s real-world release history.'),
+    ],
+    spoiler: {
+      warning: 'Read after .hack//SIGN and the original games for the history behind the beta.',
+      paragraphs: [
+        'The beta held a hidden system that CC Corp carried into The World. Harald intended it to raise Aura, the intelligence he imagined as his and Emma’s child. The game gave that intelligence a place to develop through contact with its players.',
+      ],
+    },
+    related: ['world-origins', 'epitaph-of-twilight', 'cyberconnect-corporation', 'the-world', 'fragment'],
+    sources: ['epitaphText', 'fragmentOrigins', 'fragmentLaunch', 'hackFragmentWiki'],
+  },
+  {
+    slug: 'cyberconnect-corporation', title: 'CyberConnect Corporation', category: 'lore', era: 'Across the series', type: 'Fictional company',
+    aliases: ['CC Corp', 'CC Corporation', 'CyberConnect Japan', 'publisher of The World'],
+    summary: 'CyberConnect Corporation was the company behind Fragment and The World. Players knew it by its servers, notices, and public explanations.',
+    facts: [['Common name', 'CC Corp'], ['Headquarters in the lore', 'San Diego'], ['Games it operates', 'Fragment, The World, and later revisions']],
+    sections: [
+      section('The company behind the servers', 'In the fictional timeline, former ALTIMIT employees founded CC Corp. Its offices included a headquarters in San Diego and a branch in Tokyo. The company took on Harald Hoerwick’s prototype and introduced it to players as Fragment before launching The World.'),
+      section('What players could see', 'Players met the company through its servers, notices, and public explanations. SIGN and Liminality follow people whose experiences inside the game gave them reasons to question the account visible from outside.'),
+    ],
+    spoiler: {
+      warning: 'Read after the original .hack game series for the company’s role in the story.',
+      paragraphs: [
+        'As reports of players falling into comas spread, CC Corp first denied a link and later blamed a virus. Its staff had inherited a program whose purpose Harald had kept secret. The company could maintain the service while still being unable to control the system at the heart of the incidents.',
+      ],
+    },
+    related: ['fragment-prototype', 'plutos-kiss', 'world-origins', 'the-world-r2', 'liminality'],
+    sources: ['ccCorp', 'fragmentLaunch', 'worldSystem', 'hackCorpWiki'],
   },
   {
     slug: 'epitaph-of-twilight', title: 'Epitaph of Twilight', category: 'lore', era: 'Original series', type: 'In-universe writing',
