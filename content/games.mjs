@@ -24,7 +24,7 @@ export const games = [
       section('How to begin', 'Select Rebirth and follow the volume order. When continuing, follow the next volume’s save conversion prompt if you want to carry your progress forward. Make a separate save before converting so you can still return to your earlier file.'),
       section('Modes and extras', 'The collection includes revised battle pacing, an optional Cheat Mode for story-focused runs, and Retry Mode for eligible battles. The Terminal Disc is a separate extras viewer with story background. Save it until you are ready for details about earlier games.'),
     ],
-    related: ['gu-rebirth', 'gu-reminisce', 'gu-redemption', 'gu-reconnection', 'terminal-disc', 'gu-completion'],
+    related: ['gu-rebirth', 'gu-reminisce', 'gu-redemption', 'gu-reconnection', 'terminal-disc', 'gu-completion', 'epitaph-users', 'gu-avatars'],
     sources: ['lastRecode', 'launch', 'steam', 'walkthrough2', 'completion'],
   },
   {

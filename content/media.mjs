@@ -70,7 +70,7 @@ export const media = [
       section('Where to find it', 'Choose the Terminal Disc from the collection’s main menu. It provides background separate from the ordinary email, forum, and news screens used while playing a volume.'),
       section('When to watch', 'The reports discuss previous events and can help you connect the first era with G.U. If you want to encounter those revelations in the games, return to the archive after finishing both sets.'),
     ],
-    related: ['last-recode', 'original-games', 'gu-desktop', 'gu-redemption'],
+    related: ['last-recode', 'original-games', 'gu-desktop', 'gu-redemption', 'epitaph-users', 'gu-avatars'],
     sources: ['lastRecode', 'storyYears', 'completion'],
   },
   {
