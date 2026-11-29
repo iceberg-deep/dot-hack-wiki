@@ -389,7 +389,7 @@ function about(url) {
       </section>
       <section class="article-section"><h2>Spoilers and sources</h2>
         <p>Keep the introduction, headings, and search terms safe to read before playing. Put later events behind a spoiler panel and specify the earliest point at which someone should read it.</p>
-        <p>Prefer a publisher page, official game material, or the work itself. Label player guides and fan interpretations and mark sources that contain plot details.</p>
+        <p>Use the work itself or an official source to establish canon. Name the continuity and attribute details to the edition or adaptation that presents them. Label community transcripts, player guides, and fan interpretations. Mark sources that contain plot details.</p>
       </section>
       <section class="article-section"><h2>Credits</h2>
         <p>The series names and characters belong to their respective rights holders. The archive uses original summaries and artwork made for this site.</p>

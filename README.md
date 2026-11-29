@@ -20,7 +20,7 @@ Open [the local preview](http://127.0.0.1:4173/). The check builds the site and 
 Use **Edit on GitHub** on an article to propose a correction. Open an issue for missing topics or a spoiler that needs to be moved. Article content lives under [content](content/). See [franchises.mjs](content/franchises.mjs) for franchise homepages and [sources.mjs](content/sources.mjs) for citations.
 
 - Put facts safe for a first playthrough in titles, summaries, and search aliases. Keep later story details in the article’s `spoiler` section with a point in the series after which it is safe to read.
-- Cite publisher statements or the work itself when available. Mark walkthroughs and transcripts as player references and mark links that can reveal plot details.
+- Establish canon with the work itself or an official creator or publisher source. Name the continuity and cite the edition or adaptation for details specific to it. Label community transcripts, player guides, and fan interpretations, and mark links that reveal plot details.
 - Add links to relevant existing articles and run `npm run check` before opening a pull request.
 
 ## Hosting

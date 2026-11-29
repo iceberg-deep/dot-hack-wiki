@@ -21,6 +21,8 @@ export const sources = {
   sign: ['Bandai Channel · SIGN episode guide (Japanese)', 'https://www.b-ch.com/titles/169/', 'Distributor', true],
   signOrigins: ['Bandai Channel · SIGN late-episode summaries (Japanese)', 'https://www.b-ch.com/titles/169/020', 'Distributor', true],
   liminality: ['Bandai Channel · Liminality episode guide (Japanese)', 'https://www.b-ch.com/titles/383/', 'Distributor', true],
+  liminalityPhaseScreens: ['Bandai · Liminality vol. 4 information screens (North American DVD captures)', 'https://dothack.info/index.php?title=Liminality_DVD_Easter_Eggs#Information_Screens', 'Disc material', true],
+  lastWaveNovel: ['CyberConnect2 · Original-game novelization, chapter 61 (Japanese)', 'https://www.cc2.co.jp/hack_novel_kite/novel_4_61.php', 'Developer', true],
   epitaphNovel: ['Kadokawa · The Epitaph of Twilight novel series (Japanese)', 'https://www.kadokawa.co.jp/product/200712000343/', 'Publisher', true],
   roots: ['Bandai Channel · Roots episode guide (Japanese)', 'https://www.b-ch.com/titles/1107/', 'Distributor', true],
   zero: ['CyberConnect2 · .hack//Z.E.R.O. official site', 'https://www.cc2.co.jp/hackzero/en/', 'Developer'],
