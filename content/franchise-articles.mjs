@@ -87,7 +87,7 @@ const dragonBall = [
   },
   {
     slug: 'dragon-ball-emperor-pilaf', title: 'Emperor Pilaf', category: 'characters', era: 'Original series', type: 'Character',
-    portrait: 'Emperor Pilaf in a royal robe and a large cloth cap',
+    portrait: 'Emperor Pilaf in a red and cobalt cap, white neck ruff, and dark tunic',
     aliases: ['Pilaf Saga', 'Pilaf Gang', 'Pilaf’s Castle', 'Emperor Pilaf', 'Shu and Mai'],
     summary: 'From his castle, Pilaf sends Shu and Mai after the Dragon Balls. He wants one wish to make the world his.',
     facts: [['Allies', 'Shu and Mai'], ['Base', 'Pilaf’s Castle'], ['Objective', 'Wish for world domination']],

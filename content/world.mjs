@@ -364,7 +364,7 @@ export const characters = [
   },
   {
     slug: 'blackrose', title: 'BlackRose', category: 'characters', era: 'Original series', type: 'Party member',
-    portrait: 'BlackRose in plum and indigo armor with a broad sword',
+    portrait: 'BlackRose with short pink hair, a pale cheek mark, plum and gold armor, and a broad sword',
     aliases: ['Black Rose', 'Heavy Blade', 'Another Birth'],
     summary: 'Kite’s early companion in the original games and the viewpoint character of Another Birth.',
     facts: [['First era', 'Original series'], ['Class', 'Heavy Blade']],
@@ -406,7 +406,7 @@ export const characters = [
   },
   {
     slug: 'harald-hoerwick', title: 'Harald Hoerwick', category: 'characters', era: 'Original series', type: 'Programmer',
-    portrait: 'Harald Hoerwick in a dark coat holding a small computer',
+    portrait: 'An imagined portrait of Harald Hoerwick holding a small computer',
     aliases: ['Harold Hoerwick', 'Harald Hörwick', 'Creator of The World', 'Fragment creator'],
     summary: 'Harald Hoerwick built Fragment from the world of Emma Wielant’s poem. The project passed from one programmer’s hands to the company that would open The World.',
     facts: [['Work', 'Programmer'], ['Designed', 'Fragment'], ['Literary source', 'Epitaph of Twilight']],
@@ -462,7 +462,7 @@ export const characters = [
   },
   {
     slug: 'tsukasa', title: 'Tsukasa', category: 'characters', era: 'Original series', type: 'Anime protagonist',
-    portrait: 'Tsukasa in lavender robes holding a tall staff',
+    portrait: 'Tsukasa with silver hair, a brown jeweled cap, an olive robe, and a silver staff',
     aliases: ['SIGN lead', 'Wavemaster'],
     summary: 'The solitary Wavemaster at the center of .hack//SIGN.',
     facts: [['Featured in', 'SIGN'], ['Class', 'Wavemaster']],
@@ -488,7 +488,7 @@ export const characters = [
   },
   {
     slug: 'shino', title: 'Shino', category: 'characters', era: 'G.U. era', type: 'Guild member',
-    portrait: 'Shino in an ivory robe with wine-colored trim holding a staff',
+    portrait: 'Shino with short silver hair, a charcoal cap, and a wine-colored tassel',
     aliases: ['Shino G.U.', 'Shino Roots'],
     summary: 'A Twilight Brigade member and a close friend of Haseo.',
     facts: [['Affiliation', 'Twilight Brigade'], ['Featured in', 'Roots and G.U.']],
@@ -505,7 +505,7 @@ export const characters = [
   },
   {
     slug: 'atoli', title: 'Atoli', category: 'characters', era: 'G.U. era', type: 'Party member',
-    portrait: 'Atoli in sage and ivory robes holding a staff',
+    portrait: 'Atoli with short blond hair, a pale cap with a green tassel, and mint green clothing',
     aliases: ['Atori', 'Harvest Cleric'],
     summary: 'An early Rebirth companion who takes a more social approach to The World than Haseo does.',
     facts: [['First G.U. volume', 'Rebirth'], ['Class', 'Harvest Cleric']],
@@ -518,7 +518,7 @@ export const characters = [
   },
   {
     slug: 'ovan', title: 'Ovan', category: 'characters', era: 'G.U. era', type: 'Guild leader',
-    portrait: 'Ovan looking back over his left shoulder, with a sealed casing over his left arm',
+    portrait: 'Ovan with teal hair, a pale blue scarf, and a ribbed sealed casing on his left arm',
     aliases: ['Ovan Roots', 'Twilight Brigade leader'],
     summary: 'The leader of the Twilight Brigade and one of the first players Haseo meets in The World R:2.',
     facts: [['Affiliation', 'Twilight Brigade'], ['Featured in', 'Roots and G.U.']],
