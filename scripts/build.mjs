@@ -266,7 +266,7 @@ function articlePage(article, url) {
   const spoiler = article.spoiler
     ? `<details class="spoiler-panel" data-spoiler id="story-notes">
         <summary>${icon('eye')}<span><strong>Story spoilers</strong><small>${escape(article.spoiler.warning)}</small></span></summary>
-        <div class="spoiler-content">
+        <div class="spoiler-content" data-nosnippet>
           ${paragraphs(article.spoiler.paragraphs ?? [])}
           ${storySections.map(section => `<section><h3>${escape(section.heading)}</h3>${paragraphs(section.paragraphs)}</section>`).join('')}
         </div>
