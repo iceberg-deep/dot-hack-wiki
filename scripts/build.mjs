@@ -16,6 +16,7 @@ const portraitPaths = new Map(await Promise.all(
     await versionedAsset(`assets/characters/${slug}.png`),
   ]),
 ));
+const siteName = 'FanOrbit';
 const repository = 'https://github.com/iceberg-deep/dot-hack-wiki';
 const siteBase = (process.env.SITE_BASE ?? '').replace(/\/$/, '');
 const bySlug = new Map(articles.map(article => [article.slug, article]));
@@ -63,7 +64,7 @@ function layout({ title, description, content, depth = 0, active = '', absolute 
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0a1110">
-  <title>${escape(title ? title + ' | Series Archive' : 'Series Archive')}</title>
+  <title>${escape(title ? title + ' | ' + siteName : siteName)}</title>
   <meta name="description" content="${escape(description)}">
   <link rel="icon" href="${url('assets/favicon.png')}" type="image/png">
   <link rel="stylesheet" href="${url(stylesheet)}">
@@ -73,7 +74,7 @@ function layout({ title, description, content, depth = 0, active = '', absolute 
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
-      <a href="${url()}" class="brand" aria-label="Series Archive home"><span class="brand-mark" aria-hidden="true">//</span><span>Series <strong>Archive</strong></span></a>
+      <a href="${url()}" class="brand" aria-label="${siteName} home"><span class="brand-mark" aria-hidden="true">//</span><span>Fan<strong>Orbit</strong></span></a>
       <nav aria-label="Main navigation">${nav}</nav>
       <div class="header-tools">
         <a class="header-search" href="${url('search/')}" aria-label="Search the archive"${active === 'search/' ? ' aria-current="page"' : ''}>${icon('search')}</a>
@@ -84,7 +85,7 @@ function layout({ title, description, content, depth = 0, active = '', absolute 
   <main id="main" class="shell main-content">${content(url)}</main>
   <footer class="site-footer">
     <div class="shell footer-inner">
-      <div class="footer-brand"><a href="${url()}">Series Archive</a><p>Independent fan wikis for anime and games.</p></div>
+      <div class="footer-brand"><a href="${url()}">${siteName}</a><p>Independent fan wikis for anime and games.</p></div>
       <div class="footer-links">
         <nav aria-label="Franchises">${franchises.map(franchise => `<a href="${url(seriesPath(franchise.slug))}">${escape(franchise.title)}</a>`).join('')}</nav>
         <nav aria-label="Footer navigation">
@@ -398,7 +399,7 @@ function searchPage(url) {
 
 function about(url) {
   return `${breadcrumb([['Home', url()], ['Contribute', '']])}
-    <header class="page-heading"><h1>About the archive</h1><p>A shared reference for fans of Dragon Ball, Gundam, .hack, and Cyberpunk.</p></header>
+    <header class="page-heading"><h1>About ${siteName}</h1><p>A shared reference for fans of Dragon Ball, Gundam, .hack, and Cyberpunk.</p></header>
     <div class="article-body prose">
       <section class="article-section"><h2>How to contribute</h2>
         <p>Use Edit on GitHub at the bottom of an article to propose a correction. You can also open an issue to request an article, point out a broken link, or flag a spoiler.</p>
@@ -412,7 +413,7 @@ function about(url) {
         <p>Use the work itself or an official source to establish canon. Name the continuity and attribute details to the edition or adaptation that presents them. Label community transcripts, player guides, and fan interpretations. Mark sources that contain plot details.</p>
       </section>
       <section class="article-section"><h2>Credits</h2>
-        <p>The series names and characters belong to their respective rights holders. The archive uses original summaries and artwork made for this site.</p>
+        <p>The series names and characters belong to their respective rights holders. ${siteName} uses original summaries and artwork made for this site.</p>
       </section>
     </div>`;
 }
@@ -465,12 +466,12 @@ await writeFile(join(outputDir, 'assets', 'search-index.json'), JSON.stringify(i
 
 await Promise.all([
   writePage('index.html', { description: 'Linked fan wikis for Dragon Ball, Gundam, .hack, and Cyberpunk.', content: home }),
-  writePage('browse/index.html', { title: 'Browse', description: 'Browse every article in Series Archive.', content: browse, depth: 1, active: 'browse/' }),
+  writePage('browse/index.html', { title: 'Browse', description: `Browse every article on ${siteName}.`, content: browse, depth: 1, active: 'browse/' }),
   writePage('timeline/index.html', { title: 'Franchise timelines', description: 'Selected release and story dates across the four franchises.', content: timeline, depth: 1, active: 'timeline/' }),
   writePage('news/index.html', { title: 'Franchise news', description: 'Selected franchise announcements and release dates.', content: newsPage, depth: 1, active: 'news/' }),
-  writePage('search/index.html', { title: 'Search', description: 'Search Series Archive.', content: searchPage, depth: 1, active: 'search/' }),
-  writePage('about/index.html', { title: 'About and contributions', description: 'Help improve the .hack Archive.', content: about, depth: 1, active: 'about/' }),
-  writePage('404.html', { title: 'Page not found', description: 'Find the page you were looking for in Series Archive.', content: missing, absolute: true, active: '404' }),
+  writePage('search/index.html', { title: 'Search', description: `Search ${siteName}.`, content: searchPage, depth: 1, active: 'search/' }),
+  writePage('about/index.html', { title: 'About and contributions', description: `Help improve ${siteName}.`, content: about, depth: 1, active: 'about/' }),
+  writePage('404.html', { title: 'Page not found', description: `Find the page you were looking for on ${siteName}.`, content: missing, absolute: true, active: '404' }),
   ...franchises.map(franchise => writePage(`${seriesPath(franchise.slug)}index.html`, {
     title: franchise.title, description: franchise.description, depth: 2, active: 'series/', content: url => seriesPage(franchise, url),
   })),

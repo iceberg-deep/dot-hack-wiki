@@ -1,4 +1,4 @@
-# Series Archive
+# FanOrbit
 
 Linked fan wikis for Dragon Ball, Gundam, .hack, and Cyberpunk. Each franchise has its own homepage and categories. Search, timelines, news, and spoiler preferences work across the collection.
 
