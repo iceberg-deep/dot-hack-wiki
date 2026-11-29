@@ -5,17 +5,12 @@ import { fileURLToPath } from 'node:url';
 import { articles, categories, news, releaseTimeline, storyTimeline } from '../content/index.mjs';
 import { franchises } from '../content/franchises.mjs';
 import { sources } from '../content/sources.mjs';
+import { sceneDescriptions } from '../content/article-scenes.mjs';
 
 const projectDir = fileURLToPath(new URL('../', import.meta.url));
 const publicDir = join(projectDir, 'public');
 const outputDir = join(projectDir, 'dist');
 const stylesheet = await versionedAsset('assets/style.css');
-const portraitPaths = new Map(await Promise.all(
-  articles.filter(article => article.portrait).map(async ({ slug }) => [
-    slug,
-    await versionedAsset(`assets/characters/${slug}.png`),
-  ]),
-));
 const siteName = 'FanOrbit';
 const repository = 'https://github.com/iceberg-deep/dot-hack-wiki';
 const siteBase = (process.env.SITE_BASE ?? '').replace(/\/$/, '');
@@ -278,11 +273,10 @@ function articlePage(article, url) {
   const trail = [['Home', url()], [franchise.title, url(seriesPath(franchise.slug))], [category.title, url(searchPath(franchise.slug, category.slug))], [article.title, '']];
   const hackFile = ['characters', 'lore'].includes(article.category) ? 'world' : article.category;
   const file = franchise.slug === 'dot-hack' ? hackFile : 'franchise-articles';
-  const portrait = article.portrait
-    ? `<div class="character-portrait">
-        <img src="${url(portraitPaths.get(article.slug))}" alt="${escape(article.portrait)}" decoding="async">
-      </div>`
-    : '';
+  const art = articleArt.get(article.slug);
+  const illustration = `<img src="${url(art.src)}" alt="${escape(art.alt)}" decoding="async">`;
+  const portrait = article.portrait ? `<div class="character-portrait">${illustration}</div>` : '';
+  const scene = article.portrait ? '' : `<figure class="article-scene">${illustration}</figure>`;
   const storySections = article.spoiler?.sections ?? [];
   const spoiler = article.spoiler
     ? `<details class="spoiler-panel" data-spoiler id="story-notes">
@@ -317,7 +311,7 @@ function articlePage(article, url) {
         </nav>
       </aside>
       <div class="article-body">
-        ${sections}${spoiler}
+        ${scene}${sections}${spoiler}
         <section class="article-section" id="references">
           <h2>Sources</h2>
           <ul class="source-list list-none">${article.sources.map(key => `<li>${sourceLink(key)}</li>`).join('')}</ul>
@@ -433,12 +427,17 @@ function validateContent() {
     if (!byCategory.has(article.category)) throw new Error(`Unknown category on ${article.slug}`);
     if (!byFranchise.has(article.franchise)) throw new Error(`Unknown franchise on ${article.slug}`);
     if (!article.sections.length || !article.sources.length) throw new Error(`Missing content on ${article.slug}`);
+    const hasScene = Object.hasOwn(sceneDescriptions, article.slug);
+    if (Boolean(article.portrait) === hasScene) throw new Error(`Expected one illustration on ${article.slug}`);
     for (const related of article.related) {
       if (!bySlug.has(related)) throw new Error(`Unknown related article: ${article.slug} → ${related}`);
     }
     for (const ref of article.sources) {
       if (!Object.hasOwn(sources, ref)) throw new Error(`Unknown source: ${article.slug} → ${ref}`);
     }
+  }
+  for (const slug of Object.keys(sceneDescriptions)) {
+    if (!bySlug.has(slug)) throw new Error(`Unknown article for scene: ${slug}`);
   }
   for (const franchise of franchises) {
     for (const slug of [franchise.start, ...franchise.featured]) {
@@ -454,6 +453,12 @@ async function writePage(file, options) {
 }
 
 validateContent();
+const articleArt = new Map(await Promise.all(
+  articles.map(async ({ slug, portrait }) => {
+    const path = portrait ? `assets/characters/${slug}.png` : `assets/scenes/${slug}.webp`;
+    return [slug, { src: await versionedAsset(path), alt: portrait ?? sceneDescriptions[slug] }];
+  }),
+));
 await mkdir(outputDir, { recursive: true });
 await cp(publicDir, outputDir, { recursive: true, force: true });
 await writeFile(join(outputDir, '.nojekyll'), '');

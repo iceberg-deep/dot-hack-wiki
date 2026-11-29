@@ -367,6 +367,20 @@ img { max-width: 100%; }
 .article-body { grid-column: 1; grid-row: 1; min-width: 0; }
 .article-heading { padding-bottom: 1.45rem; border-bottom: 1px solid var(--line); }
 .info-panel { padding: 1.05rem; border: 1px solid var(--line); border-radius: .68rem; background: var(--surface); }
+.article-scene {
+  margin: 0 0 1.55rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: .68rem;
+  background: var(--surface);
+}
+.article-scene img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 8 / 5;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
 .character-portrait {
   display: grid;
   place-items: center;
