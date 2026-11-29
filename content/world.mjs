@@ -351,6 +351,7 @@ export const world = [
 export const characters = [
   {
     slug: 'kite', title: 'Kite', category: 'characters', era: 'Original series', type: 'Playable character',
+    portrait: 'Kite in a rust-colored tunic with two short blades',
     aliases: ['Kaito', 'Twin Blade', 'IMOQ protagonist'],
     summary: 'The protagonist of the original four .hack games and a new player in The World at the start of Infection.',
     facts: [['Debut in the main games', 'Infection'], ['Class', 'Twin Blade']],
@@ -363,6 +364,7 @@ export const characters = [
   },
   {
     slug: 'blackrose', title: 'BlackRose', category: 'characters', era: 'Original series', type: 'Party member',
+    portrait: 'BlackRose in plum and indigo armor with a broad sword',
     aliases: ['Black Rose', 'Heavy Blade', 'Another Birth'],
     summary: 'Kite’s early companion in the original games and the viewpoint character of Another Birth.',
     facts: [['First era', 'Original series'], ['Class', 'Heavy Blade']],
@@ -375,6 +377,7 @@ export const characters = [
   },
   {
     slug: 'aura', title: 'Aura', category: 'characters', era: 'Original series', type: 'Recurring character',
+    portrait: 'Aura floating in an ivory dress with long pale hair',
     aliases: ['The girl in white', 'Aura original series', 'Aura R:1'],
     summary: 'A girl in white appears during Kite’s first visit to The World. Her story reaches back to .hack//SIGN, when another player was trying to find a way home.',
     facts: [['Setting', 'The original version of The World'], ['Associated works', '.hack//SIGN and the original PS2 games']],
@@ -403,6 +406,7 @@ export const characters = [
   },
   {
     slug: 'harald-hoerwick', title: 'Harald Hoerwick', category: 'characters', era: 'Original series', type: 'Programmer',
+    portrait: 'Harald Hoerwick in a dark coat holding a small computer',
     aliases: ['Harold Hoerwick', 'Harald Hörwick', 'Creator of The World', 'Fragment creator'],
     summary: 'Harald Hoerwick built Fragment from the world of Emma Wielant’s poem. The project passed from one programmer’s hands to the company that would open The World.',
     facts: [['Work', 'Programmer'], ['Designed', 'Fragment'], ['Literary source', 'Epitaph of Twilight']],
@@ -431,6 +435,7 @@ export const characters = [
   },
   {
     slug: 'emma-wielant', title: 'Emma Wielant', category: 'characters', era: 'Original series', type: 'Poet',
+    portrait: 'An imagined portrait of Emma Wielant writing in a notebook',
     aliases: ['Emma W. Wielant', 'Emma Wieland', 'Epitaph poet', 'Emma Wielant author'],
     summary: 'Emma Wielant wrote the Epitaph of Twilight. Her site was gone by the time players began tracing the stories of The World back to its pages.',
     facts: [['Work', 'Poet'], ['Wrote', 'Epitaph of Twilight'], ['Original language of the poem', 'German']],
@@ -457,6 +462,7 @@ export const characters = [
   },
   {
     slug: 'tsukasa', title: 'Tsukasa', category: 'characters', era: 'Original series', type: 'Anime protagonist',
+    portrait: 'Tsukasa in lavender robes holding a tall staff',
     aliases: ['SIGN lead', 'Wavemaster'],
     summary: 'The solitary Wavemaster at the center of .hack//SIGN.',
     facts: [['Featured in', 'SIGN'], ['Class', 'Wavemaster']],
@@ -469,6 +475,7 @@ export const characters = [
   },
   {
     slug: 'haseo', title: 'Haseo', category: 'characters', era: 'G.U. era', type: 'Playable character',
+    portrait: 'Haseo with pale hair, dark armor, and two short blades',
     aliases: ['Terror of Death', 'G.U. protagonist', 'Adept Rogue', 'PKK'],
     summary: 'The protagonist of G.U., known in The World R:2 for hunting player killers.',
     facts: [['Featured in', 'Roots and G.U.'], ['Starting class', 'Adept Rogue'], ['Nickname', 'Terror of Death']],
@@ -481,6 +488,7 @@ export const characters = [
   },
   {
     slug: 'shino', title: 'Shino', category: 'characters', era: 'G.U. era', type: 'Guild member',
+    portrait: 'Shino in an ivory robe with wine-colored trim holding a staff',
     aliases: ['Shino G.U.', 'Shino Roots'],
     summary: 'A Twilight Brigade member and a close friend of Haseo.',
     facts: [['Affiliation', 'Twilight Brigade'], ['Featured in', 'Roots and G.U.']],
@@ -497,6 +505,7 @@ export const characters = [
   },
   {
     slug: 'atoli', title: 'Atoli', category: 'characters', era: 'G.U. era', type: 'Party member',
+    portrait: 'Atoli in sage and ivory robes holding a staff',
     aliases: ['Atori', 'Harvest Cleric'],
     summary: 'An early Rebirth companion who takes a more social approach to The World than Haseo does.',
     facts: [['First G.U. volume', 'Rebirth'], ['Class', 'Harvest Cleric']],
@@ -509,6 +518,7 @@ export const characters = [
   },
   {
     slug: 'ovan', title: 'Ovan', category: 'characters', era: 'G.U. era', type: 'Guild leader',
+    portrait: 'Ovan wearing tinted glasses and a long navy coat',
     aliases: ['Ovan Roots', 'Twilight Brigade leader'],
     summary: 'The leader of the Twilight Brigade and one of the first players Haseo meets in The World R:2.',
     facts: [['Affiliation', 'Twilight Brigade'], ['Featured in', 'Roots and G.U.']],

@@ -367,6 +367,22 @@ img { max-width: 100%; }
 .article-body { grid-column: 1; grid-row: 1; min-width: 0; }
 .article-heading { padding-bottom: 1.45rem; border-bottom: 1px solid var(--line); }
 .info-panel { padding: 1.05rem; border: 1px solid var(--line); border-radius: .68rem; background: var(--surface); }
+.character-portrait {
+  display: grid;
+  place-items: center;
+  margin-bottom: .95rem;
+  padding: .5rem;
+  border: 1px solid var(--line);
+  border-radius: .48rem;
+  background: radial-gradient(ellipse at 50% 44%, #4a3d52, #292635 68%, #1a2226);
+}
+.character-portrait img {
+  display: block;
+  width: min(100%, 11rem);
+  height: 11rem;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
 .info-panel h2 { margin-bottom: .75rem; font-size: 1.14rem; }
 .info-panel dl { margin: 0; }
 .info-panel dl div + div { border-top: 1px solid var(--line); margin-top: .6rem; padding-top: .55rem; }

@@ -262,6 +262,11 @@ function articlePage(article, url) {
   const trail = [['Home', url()], [franchise.title, url(seriesPath(franchise.slug))], [category.title, url(searchPath(franchise.slug, category.slug))], [article.title, '']];
   const hackFile = ['characters', 'lore'].includes(article.category) ? 'world' : article.category;
   const file = franchise.slug === 'dot-hack' ? hackFile : 'franchise-articles';
+  const portrait = article.portrait
+    ? `<div class="character-portrait">
+        <img src="${url(`assets/characters/${article.slug}.png`)}" alt="${escape(article.portrait)}" decoding="async">
+      </div>`
+    : '';
   const storySections = article.spoiler?.sections ?? [];
   const spoiler = article.spoiler
     ? `<details class="spoiler-panel" data-spoiler id="story-notes">
@@ -286,7 +291,7 @@ function articlePage(article, url) {
     </header>
     <div class="article-layout">
       <aside class="article-sidebar" aria-label="Article information">
-        <section class="info-panel">
+        <section class="info-panel">${portrait}
           <h2>At a glance</h2>
           <dl>${article.facts.map(([term, value]) => `<div><dt>${escape(term)}</dt><dd>${escape(value)}</dd></div>`).join('')}</dl>
         </section>
