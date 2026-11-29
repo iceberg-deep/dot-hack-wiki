@@ -135,25 +135,46 @@ function searchForm(url, page = false, franchise = '') {
   </form>`;
 }
 
+function landingImage(slug, url) {
+  const { src, small, alt } = landingArt.get(slug);
+  return `<div class="landing-visual">
+    <img src="${url(src)}" srcset="${url(small)} 720w, ${url(src)} 1440w"
+      sizes="(max-width: 45rem) calc(100vw - 2rem), (max-width: 77rem) 55vw, 41rem"
+      width="1440" height="960" alt="${escape(alt)}" fetchpriority="high" decoding="async">
+  </div>`;
+}
+
+function landingCollage(url) {
+  const images = franchises.map(({ slug }) =>
+    `<img src="${url(landingArt.get(slug).small)}" width="720" height="480" alt="" decoding="async">`
+  );
+  return `<div class="landing-visual landing-collage" aria-hidden="true">${images.join('')}</div>`;
+}
+
 function home(url) {
   const seriesCards = franchises.map(franchise => {
     const count = articles.filter(article => article.franchise === franchise.slug).length;
+    const { small } = landingArt.get(franchise.slug);
     return `<li><a href="${url(seriesPath(franchise.slug))}" class="series-card series--${franchise.slug}">
-      <span class="series-card-mark" aria-hidden="true"></span>
-      <span class="series-card-kicker">${escape(franchise.kicker)}</span>
-      <h3>${escape(franchise.title)}</h3><p>${escape(franchise.description)}</p>
-      <span class="category-count">${count} articles</span>
+      <img class="series-card-art" src="${url(small)}" width="720" height="480" alt="" loading="lazy" decoding="async">
+      <div class="series-card-copy">
+        <h3>${escape(franchise.title)}</h3>
+        <p>${escape(franchise.description)}</p>
+        <span class="category-count">${count} articles</span>
+      </div>
     </a></li>`;
   }).join('');
-  return `<section class="hero hero--network" aria-labelledby="hero-title">
-    <div class="hero-inner">
-      <h1 id="hero-title">Anime &amp; game<br><span>archive.</span></h1>
-      <p class="hero-description">Search games, anime, manga, and lore across four franchises. <span>Story spoilers are hidden by default.</span></p>
+  return `<section class="landing-hero landing-hero--archive" aria-labelledby="hero-title">
+    <div class="landing-copy">
+      <h1 id="hero-title">Anime &amp; game<br><span>worlds</span></h1>
+      <p class="landing-description">Spoiler-aware guides, timelines, and lore for Dragon Ball, Gundam, .hack, and Cyberpunk.</p>
       ${searchForm(url)}
+      <a class="hero-start" href="#franchises">Explore the series</a>
     </div>
+    ${landingCollage(url)}
   </section>
-  <section class="home-section" id="franchises" aria-labelledby="franchises-title">
-    <div class="section-heading"><h2 id="franchises-title">Franchises</h2><a href="${url('browse/')}">Browse all ${articles.length} articles</a></div>
+  <section class="home-section home-franchises" id="franchises" aria-labelledby="franchises-title">
+    <div class="section-heading"><h2 id="franchises-title">Choose a series</h2><a href="${url('browse/')}">Browse all ${articles.length} articles</a></div>
     <ul class="franchise-grid list-none">${seriesCards}</ul>
   </section>
   <div class="home-columns">
@@ -188,14 +209,15 @@ function hackHome(url) {
   }).join('');
   return `${breadcrumb([['Home', url()], ['.hack', '']])}
   ${seriesNav(url, franchise.slug)}
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-inner">
-      <p class="eyebrow hero-kicker">The .hack fan wiki</p>
+  <section class="landing-hero landing-hero--series series--dot-hack" aria-labelledby="hero-title">
+    <div class="landing-copy">
+      <p class="eyebrow landing-kicker">The .hack fan wiki</p>
       <h1 id="hero-title">Log in to<br><span>The World.</span></h1>
-      <p class="hero-description">Explore the games, characters, and stories of .hack. <span>Story spoilers are hidden by default.</span></p>
+      <p class="landing-description">Explore the games, characters, and stories of .hack. Story spoilers are hidden by default.</p>
       ${searchForm(url, false, franchise.slug)}
       <a class="hero-start" href="${url(pathTo('starting-guide'))}">New to .hack? Start here</a>
     </div>
+    ${landingImage(franchise.slug, url)}
   </section>
   <section class="home-section home-categories" aria-labelledby="category-title">
     <div class="section-heading">
@@ -222,14 +244,18 @@ function seriesPage(franchise, url) {
   const groups = categories.filter(category => entries.some(article => article.category === category.slug));
   return `${breadcrumb([['Home', url()], [franchise.title, '']])}
     ${seriesNav(url, franchise.slug)}
-    <header class="series-header series--${franchise.slug}">
-      <div class="series-header-body">
-        <p class="eyebrow">${escape(franchise.kicker)}</p>
+    <header class="landing-hero landing-hero--series series--${franchise.slug}">
+      <div class="landing-copy">
+        <p class="eyebrow landing-kicker">${escape(franchise.kicker)}</p>
         <h1>${escape(franchise.title)}</h1>
-        <p>${escape(franchise.description)}</p>
-        <div class="series-actions">${articleLink(franchise.start, url, 'Start here')}<a href="${url(searchPath(franchise.slug))}">Search this franchise</a><a href="${url('timeline/#timeline-' + franchise.slug)}">See the timeline</a></div>
+        <p class="landing-description">${escape(franchise.description)}</p>
+        <div class="series-actions">
+          <a class="button" href="${url(pathTo(franchise.start))}">Start here</a>
+          <a href="${url(searchPath(franchise.slug))}">Search this franchise</a>
+          <a href="${url('timeline/#timeline-' + franchise.slug)}">See the timeline</a>
+        </div>
       </div>
-      <span class="series-header-mark" aria-hidden="true"></span>
+      ${landingImage(franchise.slug, url)}
     </header>
     <section class="home-section" aria-labelledby="series-featured">
       <div class="section-heading"><h2 id="series-featured">Featured articles</h2><a href="${url(searchPath(franchise.slug))}">All ${entries.length} articles</a></div>
@@ -459,6 +485,13 @@ const articleArt = new Map(await Promise.all(
     return [slug, { src: await versionedAsset(path), alt: portrait ?? sceneDescriptions[slug] }];
   }),
 ));
+const landingArt = new Map(await Promise.all(franchises.map(async ({ slug, landingArtAlt: alt }) => {
+  const [src, small] = await Promise.all([
+    versionedAsset(`assets/landing/${slug}.webp`),
+    versionedAsset(`assets/landing/${slug}-720.webp`),
+  ]);
+  return [slug, { src, small, alt }];
+})));
 await mkdir(outputDir, { recursive: true });
 await cp(publicDir, outputDir, { recursive: true, force: true });
 await writeFile(join(outputDir, '.nojekyll'), '');

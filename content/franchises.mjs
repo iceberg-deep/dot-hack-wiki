@@ -1,6 +1,7 @@
 export const franchises = [
   {
     slug: 'dragon-ball', title: 'Dragon Ball', kicker: 'Manga, anime & games',
+    landingArtAlt: 'The Four-Star Dragon Ball on a rocky shore overlooking Kame House',
     description: 'Goku’s adventures, the rules of the Dragon Balls, and the games inspired by Akira Toriyama’s series.',
     start: 'dragon-ball-manga',
     featured: ['dragon-ball-manga', 'dragon-balls', 'dragon-ball-z-kai', 'dragon-ball-sparking-zero'],
@@ -13,6 +14,7 @@ export const franchises = [
   },
   {
     slug: 'gundam', title: 'Gundam', kicker: 'Anime, timelines & games',
+    landingArtAlt: 'The RX-78-2 Gundam standing in an orbital hangar with Earth behind it',
     description: 'The Universal Century, standalone Gundam timelines, and the machines that connect the franchise.',
     start: 'mobile-suit-gundam',
     featured: ['mobile-suit-gundam', 'gundam-universal-century', 'gundam-witch-from-mercury', 'gundam-breaker-4'],
@@ -25,12 +27,14 @@ export const franchises = [
   },
   {
     slug: 'dot-hack', title: '.hack', kicker: 'Games, anime & lore',
+    landingArtAlt: 'A blue Chaos Gate above a stone platform in a violet cloister',
     description: 'The creation of The World, the original Project .hack stories, and the G.U. playthrough guides.',
     start: 'starting-guide',
     featured: ['world-origins', 'last-recode', 'project-dot-hack', 'sign'],
   },
   {
     slug: 'cyberpunk', title: 'Cyberpunk', kicker: 'Tabletop RPGs, anime & games',
+    landingArtAlt: 'A train passing a neon-lit Night City megabuilding in the rain',
     description: 'Night City across the tabletop games, Cyberpunk 2077, and the Edgerunners anime.',
     start: 'cyberpunk-night-city',
     featured: ['cyberpunk-night-city', 'cyberpunk-2077', 'cyberpunk-edgerunners', 'cyberpunk-red'],
