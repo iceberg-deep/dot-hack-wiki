@@ -22,7 +22,7 @@ export const sceneDescriptions = {
   "gu-avatars": "A small figure facing a vast abstract silhouette in a virtual arena",
   "aida": "A familiar stone walkway dissolving into irregular square fragments",
   "tri-edge": "Three pale scratch marks beside a deserted cathedral corridor",
-  "chaos-gate": "A ringed stone portal with three unlettered lights above its entrance",
+  "chaos-gate": "A bronze-ringed Chaos Gate with a bright blue core above a moonlit stone platform",
   "gu-desktop": "A desk with an early computer and abstract windows for mail, news, and media",
   "data-drain": "An abstract ring drawing colored square fragments from a stone form",
   "twilight-brigade": "Three travelers gathered around a lantern in a dark online town",
