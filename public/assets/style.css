@@ -378,6 +378,25 @@ img { max-width: 100%; }
 .series-actions a:hover { color: var(--fg); }
 .series-actions .button { color: #0b1118; background: var(--series-accent); }
 .series-actions .button:hover { color: #0b1118; background: color-mix(in srgb, var(--series-accent) 78%, #fff); }
+.series-paths {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: .85rem;
+}
+.series-path {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: .72rem;
+  padding: 1.1rem 1.2rem;
+}
+.series-path p { color: var(--muted); margin: .4rem 0 .72rem; }
+.series-path-links li + li { border-top: 1px solid var(--line); }
+.series-path-links a {
+  display: block;
+  padding-block: .52rem;
+  overflow-wrap: anywhere;
+}
 .series-browse { margin-top: 2.4rem; }
 .category-card, .article-card {
   display: flex;

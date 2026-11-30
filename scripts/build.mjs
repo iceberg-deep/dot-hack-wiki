@@ -282,10 +282,17 @@ function seriesPage(franchise, url) {
       </div>
       ${landingImage(franchise.slug, url)}
     </header>
-    <section class="home-section" aria-labelledby="series-featured">
+    ${franchise.readingPaths ? `<section class="home-section" aria-labelledby="series-reading-paths">
+      <div class="section-heading"><h2 id="series-reading-paths">Reading paths</h2><a href="${url(searchPath(franchise.slug))}">All ${entries.length} articles</a></div>
+      <ul class="series-paths list-none">${franchise.readingPaths.map(({ title, description, entries: slugs }) => `<li class="series-path">
+        <h3>${escape(title)}</h3>
+        <p>${escape(description)}</p>
+        <ol class="series-path-links list-none">${slugs.map(slug => `<li>${articleLink(slug, url)}</li>`).join('')}</ol>
+      </li>`).join('')}</ul>
+    </section>` : `<section class="home-section" aria-labelledby="series-featured">
       <div class="section-heading"><h2 id="series-featured">Featured articles</h2><a href="${url(searchPath(franchise.slug))}">All ${entries.length} articles</a></div>
       <ul class="article-grid article-grid--network list-none">${franchise.featured.map(slug => articleCard(bySlug.get(slug), url)).join('')}</ul>
-    </section>
+    </section>`}
     ${groups.map(group => `<section class="browse-group series-browse">
       <div class="section-heading"><h2>${escape(group.title)}</h2><a href="${escape(url(searchPath(franchise.slug, group.slug)))}">View category</a></div>
       ${cardList(alpha(entries.filter(article => article.category === group.slug)), url)}
@@ -491,7 +498,8 @@ function validateContent() {
     if (!bySlug.has(slug)) throw new Error(`Unknown article for scene: ${slug}`);
   }
   for (const franchise of franchises) {
-    for (const slug of [franchise.start, ...franchise.featured]) {
+    const pathEntries = franchise.readingPaths?.flatMap(path => path.entries) ?? [];
+    for (const slug of [franchise.start, ...franchise.featured, ...pathEntries]) {
       if (bySlug.get(slug)?.franchise !== franchise.slug) throw new Error(`Invalid franchise feature: ${slug}`);
     }
   }

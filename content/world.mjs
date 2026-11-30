@@ -22,7 +22,7 @@ export const world = [
       section('Two layers of story', 'People log in to explore through avatars, form parties, share rumors, and take part in a fantasy setting. The player at the keyboard and the character that others see on-screen can have different names and backgrounds.'),
       section('A changing game', 'The original games and SIGN center on the first version. Roots and G.U. depict its rebuilt successor, R:2. Link follows a later version, R:X. When an article names a place or feature, check which version it refers to.'),
     ],
-    related: ['world-origins', 'the-world-r2', 'chaos-gate', 'sign', 'original-games', 'link'],
+    related: ['world-origins', 'the-world-r2', 'chaos-gate', 'sign', 'original-games', 'link', 'mac-anu'],
     sources: ['series', 'sign', 'lastRecode'],
   },
   {
@@ -182,7 +182,7 @@ export const world = [
       section('Town and field', 'Root Towns serve as hubs with facilities and players to meet. Fields and dungeons are reached through a Chaos Gate. Inside the game, your party can be made up of fictional players with their own schedules and reasons for logging on.'),
       section('Player culture', 'Guilds organize groups with shared interests. PK means player killer, and PKK refers to a player who hunts PKs. G.U. uses those terms to describe player behavior and reputation within the setting.'),
     ],
-    related: ['the-world', 'roots', 'gu-rebirth', 'chaos-gate', 'twilight-brigade', 'gu-desktop', 'epitaph-users', 'gu-avatars', 'aida', 'tri-edge'],
+    related: ['the-world', 'roots', 'gu-rebirth', 'chaos-gate', 'twilight-brigade', 'gu-desktop', 'epitaph-users', 'gu-avatars', 'aida', 'tri-edge', 'mac-anu', 'lost-ones'],
     sources: ['lastRecode', 'roots', 'rebirth', 'manual'],
   },
   {
@@ -345,6 +345,39 @@ export const world = [
     ],
     related: ['roots', 'ovan', 'shino', 'haseo', 'the-world-r2'],
     sources: ['roots', 'rebirth'],
+  },
+  {
+    slug: 'mac-anu', title: 'Mac Anu', category: 'lore', era: 'Original series and G.U.', type: 'Root Town',
+    aliases: ['Water Capital', 'Mac Anu R:2', 'Mac Anu Root Town'],
+    summary: 'Mac Anu is a canal-side Root Town in both The World and The World R:2. Its Chaos Gate connects the town to adventure areas.',
+    facts: [['Type', 'Root Town'], ['Original game name', 'Water Capital'], ['Appearances', 'Infection and Rebirth']],
+    sections: [
+      section('The Water Capital', 'The original Infection calls Mac Anu the Water Capital. Ochre buildings and bridges line the canals. CyberConnect2’s novelization has Kite return to the town, meet BlackRose, and use the Chaos Gate with her to enter another area.'),
+      section('Mac Anu in The World R:2', 'Rebirth brings players to Mac Anu early in The World R:2. Bandai’s 2006 game demonstration shows canals, brick façades, and domes in the later city. Warp points let players move quickly between parts of the larger town.'),
+      section('What the gates do', 'The Chaos Gate sends a party to an adventure area. In-town warp points move players around Mac Anu itself. Both systems make the city a base for exploring the game.'),
+    ],
+    related: ['the-world', 'the-world-r2', 'chaos-gate', 'original-games', 'gu-rebirth', 'blackrose'],
+    sources: ['hackMacAnuGame', 'hackMacAnuNovel', 'hackMacAnuRebirth', 'hackMacAnuWiki', 'hackMacAnuR2Wiki'],
+  },
+  {
+    slug: 'lost-ones', title: 'Lost Ones', category: 'lore', era: 'G.U. era', type: 'In-universe term',
+    aliases: ['Lost One', 'Unreturner', 'Unreturners', '未帰還者'],
+    summary: 'In .hack//G.U., the Lost Ones are players left unconscious in the real world after incidents in The World R:2. Their condition becomes one of the mysteries Haseo investigates.',
+    facts: [['Featured in', '.hack//Roots and .hack//G.U.'], ['Japanese term', '未帰還者'], ['Setting', 'The World R:2']],
+    sections: [
+      section('What the name means', 'Someone can log out of The World and return to ordinary life. The people called Lost Ones in G.U. remain unconscious outside the game after something happens to their characters. Their condition gives Haseo’s search consequences in both worlds.'),
+      section('Where the mystery appears', 'Bandai Channel lists the fourteenth episode of .hack//Roots as Unreturner. In the games, Rebirth follows Haseo’s pursuit of the player killer tied to the case. Reminisce continues the investigation as the group looks for a way to help the affected players.'),
+      section('An earlier precedent', 'The original games also link incidents in The World to real-world comas. CyberConnect2’s original-series novelization follows Kite as he searches for clues in Mac Anu and beyond.'),
+    ],
+    spoiler: {
+      warning: 'Read after seeing the opening of Rebirth and starting Reminisce.',
+      sections: [
+        section('The case that drives Haseo', 'Bandai’s Rebirth overview identifies Shino as the player Haseo wants to help. Shino’s avatar is attacked by the mystery figure he calls Tri-Edge, and the person playing her falls into a coma.'),
+        section('The search for a way back', 'Reminisce opens with the affected players still unconscious. Haseo and his friends keep investigating reports from within The World.'),
+      ],
+    },
+    related: ['gu-rebirth', 'gu-reminisce', 'roots', 'the-world-r2', 'tri-edge', 'original-games'],
+    sources: ['roots', 'rebirth', 'launch', 'reminisce', 'hackMacAnuNovel', 'hackLostOnesWiki'],
   },
 ];
 

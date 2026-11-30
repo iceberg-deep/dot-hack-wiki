@@ -41,7 +41,7 @@ export const games = [
       warning: 'Reveals events from the opening of Rebirth.',
       paragraphs: ['At the cathedral, Haseo confronts the figure he believes is Tri-Edge. The encounter ends in a Data Drain that resets him to level 1. His early trips establish the rhythm of rebuilding his abilities while investigating what happened to Shino.'],
     },
-    related: ['last-recode', 'haseo', 'the-world-r2', 'gu-desktop', 'gu-play-tips', 'gu-reminisce', 'aida', 'tri-edge'],
+    related: ['last-recode', 'haseo', 'the-world-r2', 'gu-desktop', 'gu-play-tips', 'gu-reminisce', 'aida', 'tri-edge', 'mac-anu', 'lost-ones'],
     sources: ['rebirth', 'manual', 'walkthrough', 'lastRecode'],
   },
   {
@@ -53,7 +53,7 @@ export const games = [
       section('When to play', 'Finish Rebirth before starting Reminisce. Use a completed save when the game offers conversion if you want to continue the same playthrough. This is the middle of the original trilogy.'),
       section('Returning to The World', 'Revisit the desktop when a story sequence ends. Invitations, event clues, and side activities can arrive through different screens. If working toward completion, keep a separate save for this volume.'),
     ],
-    related: ['gu-rebirth', 'gu-redemption', 'last-recode', 'gu-desktop', 'gu-completion', 'aida', 'tri-edge'],
+    related: ['gu-rebirth', 'gu-redemption', 'last-recode', 'gu-desktop', 'gu-completion', 'aida', 'tri-edge', 'lost-ones'],
     sources: ['history', 'reminisce', 'walkthrough2', 'completion'],
   },
   {
