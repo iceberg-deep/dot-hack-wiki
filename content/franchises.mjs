@@ -34,7 +34,7 @@ export const franchises = [
   },
   {
     slug: 'cyberpunk', title: 'Cyberpunk', kicker: 'Tabletop RPGs, anime & games',
-    landingArtAlt: 'A train passing a neon-lit Night City megabuilding in the rain',
+    landingArtAlt: 'Night City’s skyline at dusk, seen from a rocky Badlands overlook beside a Nomad truck',
     description: 'Night City across the tabletop games, Cyberpunk 2077, and the Edgerunners anime.',
     start: 'cyberpunk-night-city',
     featured: ['cyberpunk-night-city', 'cyberpunk-2077', 'cyberpunk-edgerunners', 'cyberpunk-red'],
