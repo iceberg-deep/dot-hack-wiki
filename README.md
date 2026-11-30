@@ -33,10 +33,16 @@ Cloudflare Pages uses a **Direct Upload** project named `dot-hack-wiki`. To publ
 
 ## Artwork and credits
 
-Franchise names and characters belong to their respective rights holders. The archive uses original summaries and artwork generated for FanOrbit. The four [16-bit series illustrations](public/assets/landing/) appear as banners on the series pages and combine into a collage on the main homepage.
+Franchise names and characters belong to their respective rights holders. The archive uses original summaries and artwork generated for FanOrbit. The [16-bit illustrations](public/assets/landing/) include a Gothic observatory for the FanOrbit homepage and individual banners for the four series.
 
 <details>
 <summary>Artwork prompts</summary>
+
+#### FanOrbit observatory
+
+```text
+Create one original 16-bit pixel-art hero illustration for FanOrbit, an independent anime and video game fan archive. The picture is a single Gothic orbital observatory and reading room, an invented place that belongs to FanOrbit. At the center of the composition, a beautiful brass armillary floats over an open illustrated atlas on a broad stone-and-walnut chart table. The glowing nested rings and branching dotted star paths make an instantly legible focal point. In the very small foreground accents, a closed field notebook, a cartridge, and an unwound film reel help the archive feel used. Beyond tall arched windows, show a violet night sky and a tiny distant ringed moon. Use four distinct points of light naturally within the orbital paths: one amber, one ice-blue, one violet, one rose. The points are understated, like four destinations on the same map. Make the illustrated atlas visibly open with abstract pictorial map shapes, free of letters. Give the scene clear navigation-like lines in the armillary, warm lamplight on the book margins, cool indigo shadows, a restrained teal glow and stronger gold rim lights. Mostly midnight violet, ink blue and antique gold, with sea-glass and copper sparks. Coherent environment and perspective with strong depth, large pixel clusters, crisp stepped edges and limited dithering in the spirit of an original high-end 1990s 16-bit console RPG background. Designed to be compelling at 640x390; hero breaks cleanly at small scale. Wide landscape around 3:2. Keep the entire luminous orbit and open book roughly in the middle 70% of height, away from the top and bottom crop edges. Place the main orbit around 56% horizontally, and let the leftmost 15% be comparatively simple, dark stone for a subtle website edge fade. No text, signage, borders, watermark, panels, fake UI, recognizable proprietary characters, or exact existing scenes or assets.
+```
 
 #### Dragon Ball
 

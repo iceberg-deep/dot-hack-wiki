@@ -123,12 +123,12 @@ function newsItem(item, url, compact = false) {
   </li>`;
 }
 
-function searchForm(url, page = false, franchise = '') {
+function searchForm(url, page = false, franchise = '', placeholder = 'Search titles, characters, and lore') {
   return `<form class="search-form${page ? ' search-form--page' : ''}" action="${url('search/')}" method="get">
     ${franchise ? `<input name="franchise" type="hidden" value="${escape(franchise)}">` : ''}
     <div class="search-field">${icon('search')}
       <label class="visually-hidden" for="archive-search">Search articles</label>
-      <input id="archive-search" data-search-input name="q" type="search" placeholder="Search titles, characters, and lore" autocomplete="off">
+      <input id="archive-search" data-search-input name="q" type="search" placeholder="${escape(placeholder)}" autocomplete="off">
       ${page ? '' : '<kbd class="search-shortcut" aria-hidden="true">/</kbd>'}
     </div>
     <button class="button" type="submit">Search</button>
@@ -144,21 +144,19 @@ function landingImage(slug, url) {
   </div>`;
 }
 
-function landingCollage(url) {
-  const images = franchises.map(({ slug }) =>
-    `<img src="${url(landingArt.get(slug).small)}" width="720" height="480" alt="" decoding="async">`
-  );
-  return `<div class="landing-visual landing-collage" aria-hidden="true">${images.join('')}</div>`;
-}
-
 function home(url) {
+  const topicLinks = categories.map(({ slug, title, icon: topicIcon }) =>
+    `<li><a class="category--${slug}" href="${url(categoryPath(slug))}">${icon(topicIcon)}<span>${escape(title)}</span></a></li>`
+  ).join('');
   const seriesCards = franchises.map(franchise => {
     const count = articles.filter(article => article.franchise === franchise.slug).length;
     const { small } = landingArt.get(franchise.slug);
     return `<li><a href="${url(seriesPath(franchise.slug))}" class="series-card series--${franchise.slug}">
-      <img class="series-card-art" src="${url(small)}" width="720" height="480" alt="" loading="lazy" decoding="async">
-      <div class="series-card-copy">
+      <div class="series-card-cover">
+        <img class="series-card-art" src="${url(small)}" width="720" height="480" alt="" loading="lazy" decoding="async">
         <h3>${escape(franchise.title)}</h3>
+      </div>
+      <div class="series-card-copy">
         <p>${escape(franchise.description)}</p>
         <span class="category-count">${count} articles</span>
       </div>
@@ -166,13 +164,16 @@ function home(url) {
   }).join('');
   return `<section class="landing-hero landing-hero--archive" aria-labelledby="hero-title">
     <div class="landing-copy">
-      <h1 id="hero-title">Anime &amp; game<br><span>worlds</span></h1>
-      <p class="landing-description">Spoiler-aware guides, timelines, and lore for Dragon Ball, Gundam, .hack, and Cyberpunk.</p>
-      ${searchForm(url)}
+      <h1 id="hero-title">Anime &amp; game<br><span>archive</span></h1>
+      <p class="landing-description">Explore Dragon Ball, Gundam, .hack, and Cyberpunk. Search the archive with spoilers hidden by default.</p>
+      ${searchForm(url, false, '', 'Search FanOrbit')}
       <a class="hero-start" href="#franchises">Explore the series</a>
     </div>
-    ${landingCollage(url)}
+    ${landingImage('archive', url)}
   </section>
+  <nav class="home-topics" aria-label="Browse by topic">
+    <ul class="list-none">${topicLinks}</ul>
+  </nav>
   <section class="home-section home-franchises" id="franchises" aria-labelledby="franchises-title">
     <div class="section-heading"><h2 id="franchises-title">Choose a series</h2><a href="${url('browse/')}">Browse all ${articles.length} articles</a></div>
     <ul class="franchise-grid list-none">${seriesCards}</ul>
@@ -485,7 +486,11 @@ const articleArt = new Map(await Promise.all(
     return [slug, { src: await versionedAsset(path), alt: portrait ?? sceneDescriptions[slug] }];
   }),
 ));
-const landingArt = new Map(await Promise.all(franchises.map(async ({ slug, landingArtAlt: alt }) => {
+const landingDescriptions = [
+  ['archive', 'A glowing brass armillary and open atlas inside a starlit observatory'],
+  ...franchises.map(({ slug, landingArtAlt }) => [slug, landingArtAlt]),
+];
+const landingArt = new Map(await Promise.all(landingDescriptions.map(async ([slug, alt]) => {
   const [src, small] = await Promise.all([
     versionedAsset(`assets/landing/${slug}.webp`),
     versionedAsset(`assets/landing/${slug}-720.webp`),
