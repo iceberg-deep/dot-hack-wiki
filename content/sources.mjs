@@ -219,6 +219,18 @@ export const sources = {
   cyberMissionJacket: ['R. Talsorian Games · Edgerunners Mission Kit adventure and chronology', 'https://rtalsoriangames.com/2024/05/09/a-peek-inside-the-cyberpunk-edgerunners-mission-kit-the-jacket/', 'Publisher', true],
   cyberEdgerunnersPremiere: ['CD Projekt Red · Edgerunners release-date reference', 'https://www.cyberpunk.net/en/news/45280/edgerunners-update-patch-1-6-list-of-changes', 'Developer', true],
   cyberEdgerunners2Release: ['CD Projekt Red · Edgerunners 2 premiere', 'https://www.cdprojekt.com/en/media/news/cyberpunk-edgerunners-2-premieres-on-netflix-new-update-announced-for-cyberpunk-2077/', 'Developer', true],
+  gundamWhiteBaseModel: ['Gundam Official · White Base’s original model sheet', 'https://gundam-official.com/media/1st_tv_mecha_white_base_front_101b247b21/1st_tv_mecha_white_base_front_101b247b21.png', 'Rights holder'],
+  gundamRX78EarlyFrame: ['Gundam Official · RX-78-2 in the original first episode', 'https://gundam-official.com/media/1st_sc_ep01_00019_a79f378b37/1st_sc_ep01_00019_a79f378b37.png', 'Rights holder'],
+  gundamRX78RearVisual: ['Bandai · RX-78-2 rear view, RG Ver. 2.0', 'https://th.gundam-official.com/feature/rg/rx-78-2_ver2/', 'Rights holder'],
+  gundamMusaiVisual: ['Bandai Spirits · Musai model gallery', 'https://www.bandaispirits.co.jp/products/search/detail.php?grp_id=5325&prd_id=4543112258007000', 'Rights holder'],
+  gundamSalamisVisual: ['Gundam Official · Salamis-class cruiser, original design', 'https://gundam-official.com/media/1st_tv_mecha_salamis_class_upper_body_c1f91379bb/1st_tv_mecha_salamis_class_upper_body_c1f91379bb.png', 'Rights holder'],
+  gundamZakuVisual: ['Gundam Official · MS-06 Zaku II', 'https://en.gundam-official.com/mecha/qwljrorare2cud7w0lsai2v7', 'Rights holder'],
+  gundamGMVisual: ['Gundam Official · RGM-79 GM, original model sheet', 'https://gundam-official.com/media/1st_tv_mecha_gm_front_f37d463704/1st_tv_mecha_gm_front_f37d463704.png', 'Rights holder'],
+  gundamAerialVisual: ['Gundam Official · Gundam Aerial', 'https://en.gundam-official.com/witch-from-mercury/mobile-suit/1/2/', 'Rights holder'],
+  gundamDilanzaVisual: ['Gundam Official · Guel’s Dilanza', 'https://en.gundam-official.com/witch-from-mercury/mobile-suit/2/', 'Rights holder'],
+  gundamAmuroFileVisual: ['Gundam Official · Amuro’s civilian outfit and Operation V file', 'https://en.gundam-official.com/news/i/news/goods/01_17205', 'Rights holder'],
+  gundamCharOriginalVisual: ['Gundam Official · Char’s original model sheet', 'https://gundam-official.com/media/1st_tv_chara_char_aznable_001_front_7a60bf710f/1st_tv_chara_char_aznable_001_front_7a60bf710f.png', 'Rights holder'],
+  gundamEWOriginalVisual: ['Gundam Official · Wing Zero’s original Endless Waltz model sheet', 'https://gundam-official.com/media/wew_mecha_100_001_WING_GUNDAM_ZERO_front_96d0ea89ac/wew_mecha_100_001_WING_GUNDAM_ZERO_front_96d0ea89ac.png', 'Rights holder'],
 };
 
 export const section = (heading, ...paragraphs) => ({ heading, paragraphs });

@@ -363,7 +363,7 @@ const gundam = [
       ],
     },
     related: ['gundam-universal-century', 'gundam-one-year-war', 'gundam-rx-78-2', 'gundam-wing', 'gundam-side-7', 'gundam-white-base', 'gundam-zeon', 'gundam-amuro-ray', 'gundam-char-aznable', 'gundam-zeta'],
-    sources: ['gundamOriginal', 'gundamOfficial', 'gundamEpisode10', 'gundamEpisode19', 'gundamEpisode29', 'gundamEpisode41', 'gundamEpisode43', 'gundamFinale'],
+    sources: ['gundamOriginal', 'gundamOfficial', 'gundamEpisode10', 'gundamEpisode19', 'gundamEpisode29', 'gundamEpisode41', 'gundamEpisode43', 'gundamFinale', 'gundamWhiteBaseModel'],
   },
   {
     slug: 'gundam-universal-century', title: 'Universal Century', category: 'lore', era: 'Universal Century', type: 'Continuity',
@@ -388,7 +388,7 @@ const gundam = [
       section('How to use later references', 'Later works can return to the conflict with a different unit, location, or point of view. Consult the production title as well as the year when comparing accounts of a battle.'),
     ],
     related: ['mobile-suit-gundam', 'gundam-rx-78-2', 'gundam-universal-century'],
-    sources: ['gundamOriginal', 'gundamHistory', 'gundamCommunity'],
+    sources: ['gundamOriginal', 'gundamHistory', 'gundamCommunity', 'gundamMusaiVisual', 'gundamSalamisVisual', 'gundamZakuVisual', 'gundamGMVisual'],
   },
   {
     slug: 'gundam-rx-78-2', title: 'RX-78-2 Gundam', category: 'lore', era: 'Universal Century', type: 'Mobile suit',
@@ -400,7 +400,7 @@ const gundam = [
       section('Reading a model number', 'RX-78-2 identifies this particular machine. Gundam is also used for mobile suits in other stories. Use the model number and the story’s timeline when you want the history of a specific suit.'),
     ],
     related: ['mobile-suit-gundam', 'gundam-one-year-war', 'gundam-universal-century', 'gundam-breaker-4'],
-    sources: ['gundamOriginal', 'gundamHistory', 'gundamSuitCommunity'],
+    sources: ['gundamOriginal', 'gundamHistory', 'gundamSuitCommunity', 'gundamRX78EarlyFrame', 'gundamRX78RearVisual'],
   },
   {
     slug: 'gundam-wing', title: 'Mobile Suit Gundam Wing', category: 'media', era: 'After Colony', type: 'TV anime',
@@ -425,7 +425,7 @@ const gundam = [
       section('Viewing order', 'The official story guide starts with Prologue and continues into the numbered episodes. Watch the prologue before episode 1 for the background it gives to the technology and the setting.'),
     ],
     related: ['gundam-wing', 'mobile-suit-gundam', 'gundam-universal-century', 'gundam-breaker-4'],
-    sources: ['gundamWitch', 'gundamOfficial'],
+    sources: ['gundamWitch', 'gundamOfficial', 'gundamAerialVisual', 'gundamDilanzaVisual'],
   },
   {
     slug: 'gundam-breaker-4', title: 'Gundam Breaker 4', category: 'games', era: 'Modern games', type: 'Action game',
@@ -461,7 +461,7 @@ const gundam = [
       section('A crew assembled under fire', 'Bright Noa takes command of a crew short on experience and personnel. Amuro pilots the Gundam, and other young people on board take on duties as the ship moves through the war. Their dependence on White Base gives the series a single place to return to, even when the fighting shifts from space to Earth.'),
     ],
     related: ['mobile-suit-gundam', 'gundam-side-7', 'gundam-rx-78-2', 'gundam-one-year-war', 'gundam-zeon'],
-    sources: ['gundamOriginal', 'gundamEpisode1', 'gundamWhiteBaseWiki'],
+    sources: ['gundamOriginal', 'gundamEpisode1', 'gundamWhiteBaseWiki', 'gundamWhiteBaseModel'],
   },
   {
     slug: 'gundam-zeon', title: 'Principality of Zeon', category: 'lore', era: 'Universal Century', type: 'Faction',
@@ -477,7 +477,7 @@ const gundam = [
   },
   {
     slug: 'gundam-amuro-ray', title: 'Amuro Ray', category: 'characters', era: 'Universal Century', type: 'Character',
-    portrait: 'Amuro Ray with chestnut hair and a pale blue civilian jacket, holding the Gundam’s manual',
+    portrait: 'Amuro Ray in a pale blue civilian jacket, holding a white Operation V file',
     aliases: ['Amuro', 'White Base pilot', 'RX-78-2 pilot', 'Side 7 civilian'],
     summary: 'A civilian from Side 7 takes the controls of the Federation’s prototype Gundam during a Zeon raid.',
     facts: [['Debut', 'Mobile Suit Gundam, episode 1'], ['First home shown', 'Side 7'], ['Mobile suit', 'RX-78-2 Gundam']],
@@ -492,11 +492,11 @@ const gundam = [
       ],
     },
     related: ['mobile-suit-gundam', 'gundam-char-aznable', 'gundam-side-7', 'gundam-white-base', 'gundam-rx-78-2', 'gundam-chars-counterattack'],
-    sources: ['gundamAmuroProfile', 'gundamEpisode1', 'gundamEpisode2', 'gundamEpisode41', 'gundamAmuroWiki'],
+    sources: ['gundamAmuroProfile', 'gundamEpisode1', 'gundamEpisode2', 'gundamEpisode41', 'gundamAmuroWiki', 'gundamAmuroFileVisual'],
   },
   {
     slug: 'gundam-char-aznable', title: 'Char Aznable', category: 'characters', era: 'Universal Century', type: 'Character',
-    portrait: 'Char Aznable with a white helmet, pale blue visor, and red Zeon uniform',
+    portrait: 'Char Aznable in his scarlet Zeon uniform, white helmet and pale blue mask',
     aliases: ['Char', 'Red Comet', 'Char’s Zaku II', 'Zeon ace'],
     summary: 'Zeon’s Red Comet pursues White Base during the One Year War and becomes Amuro Ray’s rival.',
     facts: [['Debut', 'Mobile Suit Gundam, episode 1'], ['Known as', 'The Red Comet'], ['Early mobile suit', 'MS-06S Zaku II commander type']],
@@ -511,7 +511,7 @@ const gundam = [
       ],
     },
     related: ['mobile-suit-gundam', 'gundam-amuro-ray', 'gundam-one-year-war', 'gundam-zeon', 'gundam-chars-counterattack'],
-    sources: ['gundamCharProfile', 'gundamCharZaku', 'gundamEpisode1', 'gundamEpisode2', 'gundamEpisode38', 'gundamCharWiki'],
+    sources: ['gundamCharProfile', 'gundamCharZaku', 'gundamEpisode1', 'gundamEpisode2', 'gundamEpisode38', 'gundamCharWiki', 'gundamCharOriginalVisual'],
   },
   {
     slug: 'gundam-zeta', title: 'Mobile Suit Zeta Gundam', category: 'media', era: 'Universal Century', type: 'TV anime',
@@ -583,7 +583,7 @@ const gundam = [
       ],
     },
     related: ['gundam-wing', 'mobile-suit-gundam'],
-    sources: ['gundamEWOfficial', 'gundamEWSunrise', 'gundamEWStart', 'gundamEWFinale', 'gundamEWSpecial', 'gundamEWWiki'],
+    sources: ['gundamEWOfficial', 'gundamEWSunrise', 'gundamEWStart', 'gundamEWFinale', 'gundamEWSpecial', 'gundamEWWiki', 'gundamEWOriginalVisual'],
   },
 ];
 
