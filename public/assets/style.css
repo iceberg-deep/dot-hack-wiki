@@ -204,6 +204,67 @@ img { max-width: 100%; }
   pointer-events: none;
   content: "";
 }
+.landing-visual--map { container-type: size; overflow: hidden; }
+.orbit-map {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, 150cqh);
+  aspect-ratio: 3 / 2;
+  transform: translate(-50%, -50%);
+}
+.orbit-links { position: absolute; inset: 0; pointer-events: none; }
+.orbit-star {
+  position: absolute;
+  top: var(--star-y);
+  left: var(--star-x);
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+}
+.orbit-star::before {
+  position: absolute;
+  inset: .48rem;
+  border: 1px solid color-mix(in srgb, var(--star-light) 76%, transparent);
+  border-radius: inherit;
+  box-shadow: 0 0 .45rem #070b18a0;
+  content: "";
+}
+.orbit-star:hover, .orbit-star:focus-visible { z-index: 1; }
+.orbit-star:hover::before, .orbit-star:focus-visible::before {
+  border-color: var(--star-light);
+  box-shadow: 0 0 .68rem color-mix(in srgb, var(--star-light) 70%, transparent);
+}
+.orbit-star:focus-visible { outline-color: var(--star-light); outline-offset: 1px; }
+.orbit-star-label {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  padding: .2rem .52rem;
+  transform: translateX(-50%);
+  visibility: hidden;
+  border: 1px solid var(--star-light);
+  border-radius: .32rem;
+  background: #121625;
+  color: #fff;
+  font-size: .88rem;
+  font-weight: 650;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.orbit-star:hover .orbit-star-label, .orbit-star:focus-visible .orbit-star-label { visibility: visible; }
+.orbit-instruction { margin-top: .9rem; color: var(--muted); font-size: .93rem; }
+.orbit-instruction a { color: var(--landing-accent); font-weight: 630; }
+.orbit-instruction a:hover { color: var(--fg); }
+
+@media (max-width: 22rem) {
+  .orbit-star { width: 2.37rem; height: 2.37rem; }
+  .orbit-star::before { inset: .36rem; }
+}
+
 .landing-hero .hero-start { color: var(--landing-accent); }
 .landing-hero .hero-start:hover { color: var(--fg); }
 .search-form { width: min(100%, 34rem); display: flex; align-items: stretch; gap: .55rem; }

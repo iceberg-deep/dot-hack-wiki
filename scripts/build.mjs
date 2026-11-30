@@ -137,10 +137,34 @@ function searchForm(url, page = false, franchise = '', placeholder = 'Search tit
 
 function landingImage(slug, url) {
   const { src, small, alt } = landingArt.get(slug);
-  return `<div class="landing-visual">
-    <img src="${url(src)}" srcset="${url(small)} 720w, ${url(src)} 1440w"
+  const illustration = `<img src="${url(src)}" srcset="${url(small)} 720w, ${url(src)} 1440w"
       sizes="(max-width: 45rem) calc(100vw - 2rem), (max-width: 77rem) 55vw, 41rem"
-      width="1440" height="960" alt="${escape(alt)}" fetchpriority="high" decoding="async">
+      width="1440" height="960" alt="${escape(alt)}" fetchpriority="high" decoding="async">`;
+  if (slug !== 'archive') return `<div class="landing-visual">
+    ${illustration}
+  </div>`;
+
+  // Coordinates are percentages of the uncropped observatory illustration.
+  const stars = [
+    { slug: 'dragon-ball', x: 47.36, y: 21.59, color: '#ffd391' },
+    { slug: 'gundam', x: 68.50, y: 22.87, color: '#a9eeff' },
+    { slug: 'dot-hack', x: 44.76, y: 43.02, color: '#e6b1ff' },
+    { slug: 'cyberpunk', x: 66.89, y: 43.42, color: '#ffb1dc' },
+  ];
+  const links = stars.map(star => {
+    const title = escape(byFranchise.get(star.slug).title);
+    return `<a class="orbit-star" href="${url(seriesPath(star.slug))}" aria-label="${title}"
+          style="--star-x: ${star.x}%; --star-y: ${star.y}%; --star-light: ${star.color}">
+          <span class="orbit-star-label" aria-hidden="true">${title}</span>
+        </a>`;
+  }).join('\n');
+  return `<div class="landing-visual landing-visual--map">
+    <div class="orbit-map">
+      ${illustration}
+      <nav class="orbit-links" aria-label="Series stars">
+        ${links}
+      </nav>
+    </div>
   </div>`;
 }
 
@@ -167,7 +191,7 @@ function home(url) {
       <h1 id="hero-title">Anime &amp; game<br><span>archive</span></h1>
       <p class="landing-description">Explore Dragon Ball, Gundam, .hack, and Cyberpunk. Search the archive with spoilers hidden by default.</p>
       ${searchForm(url, false, '', 'Search FanOrbit')}
-      <a class="hero-start" href="#franchises">Explore the series</a>
+      <p class="orbit-instruction">Pick a star or <a href="#franchises">browse the series</a>.</p>
     </div>
     ${landingImage('archive', url)}
   </section>
